@@ -432,13 +432,14 @@ body{background:#f0f0f0}
   display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;
 }
 .inkwheel .seg svg{width:13px;height:13px;stroke-width:2;color:#fff;stroke:#fff}
-.inkwheel .sg1{top:4px;left:50%;transform:translateX(-50%)}
-.inkwheel .sg2{right:3px;top:50%;transform:translateY(-50%)}
-.inkwheel .sg3{bottom:4px;left:50%;transform:translateX(-50%)}
-.inkwheel .sg4{left:3px;top:50%;transform:translateY(-50%)}
+.inkwheel .seg{width:18px;height:18px}
+.inkwheel .sg1{top:5px;right:5px}
+.inkwheel .sg2{bottom:5px;right:5px}
+.inkwheel .sg3{bottom:5px;left:5px}
+.inkwheel .sg4{top:5px;left:5px}
 .inkwheel .core{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #d9d9d9;
+  width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #d9d9d9;
   display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
 }
 .inkwheel .core svg{width:19px;height:19px;stroke-width:1.7;color:var(--pen,#1f4fa3);stroke:var(--pen,#1f4fa3)}
@@ -1749,7 +1750,24 @@ function init() {
 
   const wheelEl = $('#inkWheel');
   if (wheelEl) {
+    let drag = null;
+    wheelEl.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY, l: wheelEl.offsetLeft, t: wheelEl.offsetTop, moved: false, id: e.pointerId };
+    });
+    wheelEl.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      if (drag.moved) {
+        try { wheelEl.setPointerCapture(drag.id); } catch (err) { /* ignore */ }
+        wheelEl.style.left = clamp(drag.l + dx, 0, stage.clientWidth - 70) + 'px';
+        wheelEl.style.top = clamp(drag.t + dy, 0, stage.clientHeight - 70) + 'px';
+        wheelEl.style.transform = 'none';
+      }
+    });
+    wheelEl.addEventListener('pointerup', () => { const m = drag && drag.moved; drag = null; wheelEl.dataset.moved = m ? '1' : '0'; });
     wheelEl.addEventListener('click', (e) => {
+      if (wheelEl.dataset.moved === '1') { wheelEl.dataset.moved = '0'; return; }
       const b = e.target.closest('button');
       if (!b) return;
       if (b.dataset.tool) { setTool(b.dataset.tool); return; }
