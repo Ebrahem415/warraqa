@@ -102,7 +102,7 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .app.dock-left .toolbar,
 .app.dock-right .toolbar{
   flex-direction:column;flex-wrap:nowrap;overflow-y:auto;overflow-x:hidden;
-  max-height:100%;padding:5px 5px 8px;
+  max-height:100%;padding:5px 5px 8px;justify-content:flex-start;align-content:flex-start;
 }
 .app.dock-left .toolbar .sep,
 .app.dock-right .toolbar .sep{width:auto;height:1px;margin:5px 4px}
@@ -1733,6 +1733,7 @@ function onKey(e) {
 /* ---------------- init ---------------- */
 function init() {
   loadPrefs();
+  if (!localStorage.getItem(STORE) && window.innerWidth <= 640) S.dock = 'bottom';
   app.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
   app.classList.add('dock-' + S.dock);
 
