@@ -356,6 +356,140 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .tb span{font-size:9px}
 }
 
+/* ============================================================
+   SMART Ink Document Viewer look
+   مرجع: إطار من فيديو SMART Ink (عارض المستندات) + بطاقة SMART Ink 5
+   المستند بياخد الشاشة كلها، شريط أدوات رفيع أيقونات فقط،
+   وعجلة حبر دائرية بلون القلم + لوحة Pen Selection صغيرة
+   ============================================================ */
+
+/* page sits almost full-bleed on a flat grey */
+body{background:#f0f0f0}
+.stage{background:#f0f0f0}
+.page-box{
+  box-shadow:none !important;
+  border:1px solid #b6b6b6;
+  background:#fff;
+}
+.viewport{padding:4px}
+
+/* thin icon-only strip */
+.toolbar{
+  border-radius:3px !important;
+  border:1px solid #c2c2c2 !important;
+  box-shadow:none !important;
+  background:#fbfbfb !important;
+  padding:2px !important;
+  gap:0 !important;
+}
+.tb{
+  min-width:34px !important;
+  width:34px !important;
+  height:32px !important;
+  padding:0 !important;
+  border-radius:2px !important;
+  border:1px solid transparent !important;
+  gap:0 !important;
+}
+.tb svg{width:17px !important;height:17px !important;stroke-width:1.5}
+.tb span{display:none !important}
+.tb b{font-size:10px !important;font-weight:700}
+.tb:hover{background:#e9f2fd !important;border-color:#bcd8f6 !important}
+.tb:active{background:#d7e8fb !important}
+.tb.on{
+  background:#dcecfd !important;
+  border-color:#1a6ac9 !important;
+  color:#14498c !important;
+}
+.tb.on span,.tb.on b{color:#14498c !important}
+.sep{background:#dcdcdc !important;margin:3px 2px !important}
+.sw{width:18px !important;height:18px !important;border-width:1px !important;box-shadow:0 0 0 1px #b9b9b9 !important}
+.sw.on{box-shadow:0 0 0 1px #1a6ac9, 0 0 0 2px #fff !important}
+.swatches{gap:3px !important;padding:2px 1px !important}
+.app.dock-left .toolbar,.app.dock-right .toolbar{width:42px !important}
+.app.dock-left .toolbar .tb,.app.dock-right .toolbar .tb{
+  flex-direction:column !important;justify-content:center !important;
+  height:32px !important;width:34px !important;padding:0 !important;gap:0 !important;
+}
+.app.dock-left .pagebox,.app.dock-right .pagebox{
+  flex-direction:column !important;gap:0 !important;padding:2px 0 !important;
+}
+.pagebox input{width:34px !important;height:18px !important;font-size:10px !important;border-radius:2px !important}
+.pagebox span{font-size:8px !important}
+.toolbar-wrap{padding:4px 3px !important}
+.app.dock-bottom .toolbar-wrap{padding:3px 4px 5px !important}
+
+/* ---- ink wheel (SMART's floating circular toolbar) ---- */
+.inkwheel{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  width:64px;height:64px;border-radius:50%;z-index:8;
+  background:var(--wheel,#c8102e);
+  box-shadow:0 1px 4px rgba(0,0,0,.28);
+  touch-action:none;user-select:none;
+}
+.inkwheel .seg{
+  position:absolute;width:22px;height:22px;padding:0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;
+}
+.inkwheel .seg svg{width:13px;height:13px;stroke-width:2;color:#fff;stroke:#fff}
+.inkwheel .sg1{top:4px;left:50%;transform:translateX(-50%)}
+.inkwheel .sg2{right:3px;top:50%;transform:translateY(-50%)}
+.inkwheel .sg3{bottom:4px;left:50%;transform:translateX(-50%)}
+.inkwheel .sg4{left:3px;top:50%;transform:translateY(-50%)}
+.inkwheel .core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #d9d9d9;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.inkwheel .core svg{width:19px;height:19px;stroke-width:1.7;color:var(--pen,#1f4fa3);stroke:var(--pen,#1f4fa3)}
+.inkwheel .seg.on{outline:1px solid rgba(255,255,255,.9);outline-offset:-3px;border-radius:50%}
+
+/* ---- Pen Selection panel, SMART proportions ---- */
+.panel{
+  border-radius:2px !important;border:1px solid #8f8f8f !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.25) !important;
+  width:236px !important;
+}
+.panel-head{padding:3px 6px !important;background:#ececec;border-bottom:1px solid #c9c9c9}
+.panel-head h2{font-size:11px !important;font-weight:600;color:#333}
+.panel-head .x{width:20px;height:20px}
+.panel-head .x svg{width:11px;height:11px}
+.panel-body{padding:8px !important}
+.panel-body h3{font-size:10px !important;margin:9px 0 5px !important;color:#555;font-weight:600}
+.row.two{gap:6px}
+.seg{
+  min-height:30px !important;border-radius:2px !important;font-size:11px !important;
+  border:1px solid #b8b8b8 !important;background:#fdfdfd;gap:6px;padding:0 6px;
+}
+.seg svg{width:15px;height:15px}
+.seg.on{background:#e6f0fb !important;border-color:#1a6ac9 !important;color:#14498c !important;font-weight:600}
+.colors{grid-template-columns:repeat(5,1fr);gap:6px}
+.colors button{border-width:1px;box-shadow:0 0 0 1px #b9b9b9}
+.colors button.on{box-shadow:0 0 0 1px #1a6ac9,0 0 0 2px #fff}
+.widths{gap:6px}
+.widths button{min-height:30px !important;border-radius:2px !important;border-color:#b8b8b8 !important}
+.widths button.on{background:#e6f0fb !important;border-color:#1a6ac9 !important}
+.custom-color{margin-top:8px;font-size:11px}
+.custom-color input{width:44px;height:26px;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;border-width:1px}
+.thumbs{gap:8px;padding:8px}
+.thumb{border-radius:2px;border-width:1px}
+.thumb.on{border-color:#1a6ac9;background:#e6f0fb}
+
+/* panels anchored beside the strip */
+.app.dock-left .panel{left:calc(var(--bar-w) + 80px) !important}
+.app.dock-right .panel{right:calc(var(--bar-w) + 8px) !important}
+.app.dock-bottom .panel{bottom:calc(var(--bar-h) + 8px) !important}
+
+/* no title strip, no big labels anywhere */
+.titlebar{display:none !important}
+
+/* thickness presets as diagonal strokes, like the SMART Pen Selection panel */
+.widths i{
+  border-radius:1px !important;width:26px !important;height:3px !important;
+  background:#2b3138 !important;transform:rotate(-45deg);
+}
+
 </style>
 </head>
 <body>
@@ -388,13 +522,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   </defs>
 </svg>
 
-<div class="app dock-bottom" id="app">
+<div class="app dock-left" id="app">
 
-  <header class="titlebar" id="titlebar" hidden>
-    <svg class="tb-file-icon"><use href="#i-file"/></svg>
-    <span class="fname" id="fname">—</span>
-    <span class="fmeta" id="fmeta"></span>
-  </header>
 
   <div class="body" id="body">
 
@@ -407,6 +536,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         </div>
       </div>
 
+
+      <div class="inkwheel" id="inkWheel" title="أدوات الحبر">
+        <button class="seg sg1" data-tool="pen" title="قلم"><svg><use href="#i-pen"/></svg></button>
+        <button class="seg sg2" data-tool="highlighter" title="هايلايتر"><svg><use href="#i-highlighter"/></svg></button>
+        <button class="seg sg3" data-tool="eraser" title="ممحاة"><svg><use href="#i-eraser"/></svg></button>
+        <button class="seg sg4" data-act="palette" title="الألوان"><svg><use href="#i-pages"/></svg></button>
+        <button class="core" data-act="palette" title="لوحة القلم"><svg><use href="#i-pen"/></svg></button>
+      </div>
       <div class="empty" id="empty">
         <div class="empty-card">
           <svg class="empty-icon"><use href="#i-file"/></svg>
@@ -547,12 +684,12 @@ const PAD = 14;
 /* ---------------- state ---------------- */
 const S = {
   doc: null, bytes: null, name: '', numPages: 0, page: 1,
-  scale: 1, fit: 'page', rot: 0, panX: 0, panY: 0,
+  scale: 1, fit: 'width', rot: 0, panX: 0, panY: 0,
   tool: 'pen', color: COLORS[0], hlColor: '#f7c948',
   widthIdx: 1, opacity: 1, eraserSize: 18,
   strokes: new Map(),
   undo: [], redo: [],
-  dock: 'bottom',
+  dock: 'left',
   dpr: Math.min(window.devicePixelRatio || 1, 2.5),
   vp: null, pageW: 0, pageH: 0,
   password: null, busy: false, pdfCanvasEl: null
@@ -655,15 +792,14 @@ async function loadBytes(buf, name, password) {
   S.numPages = doc.numPages;
   S.page = 1;
   S.rot = 0;
-  S.fit = 'page';
+  S.fit = 'width';
   S.panX = 0; S.panY = 0;
   S.strokes = new Map();
   S.undo = []; S.redo = [];
   S.password = password || null;
 
   $('#empty').hidden = true;
-  $('#titlebar').hidden = false;
-  $('#fname').textContent = S.name;
+  if ($('#fname')) $('#fname').textContent = S.name;
   document.title = fmtName(S.name) + ' — ورّاقة';
   showSpinner(false);
   await render();
@@ -1103,13 +1239,20 @@ function updateChrome() {
     const active = S.tool === 'highlighter' ? S.hlColor : S.color;
     b.classList.toggle('on', b.dataset.color.toLowerCase() === String(active).toLowerCase());
   });
+  const wheel = $('#inkWheel');
+  if (wheel) {
+    const ink = S.tool === 'highlighter' ? S.hlColor : S.color;
+    wheel.style.setProperty('--wheel', ink);
+    wheel.style.setProperty('--pen', S.tool === 'highlighter' ? '#7a5b00' : '#1f4fa3');
+    wheel.querySelectorAll('.seg').forEach((b) => b.classList.toggle('on', b.dataset.tool === S.tool));
+  }
   const dot = $('#colorDot');
   if (dot) dot.style.background = S.tool === 'highlighter' ? S.hlColor : S.color;
   const u = document.querySelector('.tb[data-act="undo"]');
   const r = document.querySelector('.tb[data-act="redo"]');
   if (u) u.disabled = !S.undo.length;
   if (r) r.disabled = !S.redo.length;
-  if (S.doc) $('#fmeta').textContent = `صفحة ${S.page} من ${S.numPages}`;
+  if (S.doc && $('#fmeta')) $('#fmeta').textContent = `صفحة ${S.page} من ${S.numPages}`;
 }
 
 /* ---------------- menu ---------------- */
@@ -1191,8 +1334,7 @@ function buildPenPanel() {
     b.type = 'button';
     b.dataset.w = String(i);
     const dot = document.createElement('i');
-    const size = Math.round(6 + i * 7);
-    dot.style.width = size + 'px';
+    const size = Math.max(2, Math.round(1 + i * 2.6));
     dot.style.height = size + 'px';
     b.append(dot);
     b.addEventListener('click', () => setWidth(i));
@@ -1605,6 +1747,15 @@ function init() {
   });
   $('#emptyOpen').addEventListener('click', () => $('#fileInput').click());
 
+  const wheelEl = $('#inkWheel');
+  if (wheelEl) {
+    wheelEl.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.tool) { setTool(b.dataset.tool); return; }
+      if (b.dataset.act === 'palette') togglePanel($('#penPanel'));
+    });
+  }
   liveCanvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove, { passive: false });
   window.addEventListener('pointerup', onUp);
