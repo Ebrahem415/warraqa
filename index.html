@@ -491,6 +491,10 @@ input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;b
   background:#2b3138 !important;transform:rotate(-45deg);
 }
 
+/* الشريط يختفي أثناء الكتابة ويرجع لما تقرّب من طرفه */
+.toolbar-wrap{transition:opacity .18s ease}
+.app.bar-hidden .toolbar-wrap{opacity:0;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -795,6 +799,7 @@ async function loadBytes(buf, name, password) {
   S.rot = 0;
   S.fit = 'width';
   S.panX = 0; S.panY = 0;
+  S.needAlign = true;
   S.strokes = new Map();
   S.undo = []; S.redo = [];
   S.password = password || null;
@@ -803,6 +808,7 @@ async function loadBytes(buf, name, password) {
   if ($('#fname')) $('#fname').textContent = S.name;
   document.title = fmtName(S.name) + ' — ورّاقة';
   showSpinner(false);
+  S.needAlign = true;
   await render();
   updateChrome();
 }
@@ -860,6 +866,7 @@ async function render() {
 
   sizeInk(w, h, dpr);
   redrawInk();
+  if (S.needAlign) { S.needAlign = false; alignTopLeft(); }
   applyPan();
 }
 
@@ -901,6 +908,7 @@ function fitTo(mode) {
   if (!S.doc) return;
   S.fit = mode;
   S.panX = 0; S.panY = 0;
+  S.needAlign = true;
   render().then(updateChrome);
 }
 
@@ -917,6 +925,7 @@ async function goPage(n) {
   if (p === S.page) return;
   S.page = p;
   S.panX = 0; S.panY = 0;
+  S.needAlign = true;
   await render();
   updateChrome();
 }
@@ -1071,6 +1080,18 @@ function localPt(e) {
   return { x: e.clientX - r.left, y: e.clientY - r.top };
 }
 
+function barHide() { app.classList.add('bar-hidden'); }
+function barShow() { app.classList.remove('bar-hidden'); }
+
+function nearBar(clientX, clientY) {
+  const r = stage.getBoundingClientRect();
+  const d = 52;
+  if (S.dock === 'left') return clientX - r.left < d;
+  if (S.dock === 'right') return r.right - clientX < d;
+  if (S.dock === 'top') return clientY - r.top < d;
+  return r.bottom - clientY < d;
+}
+
 function isPalm(e) {
   if (e.pointerType !== 'touch') return false;
   if (performance.now() - lastPenAt < 1200) return true;
@@ -1106,6 +1127,7 @@ function onDown(e) {
     };
     clearLive();
     paintStroke(liveCtx, drawing.stroke, S.vp);
+    barHide();
   }
   try { liveCanvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
   e.preventDefault();
@@ -1167,6 +1189,7 @@ function onUp(e) {
     if (erasing.items.length) pushUndo({ type: 'erase', page: S.page, items: erasing.items });
     erasing = null;
   }
+  if (!drawing && !erasing) setTimeout(() => { if (!drawing && !erasing) barShow(); }, 650);
 }
 
 /* ---------------- two-finger pan & pinch ---------------- */
@@ -1211,17 +1234,38 @@ function endGesture() {
 }
 
 /* ---------------- wheel ---------------- */
+function alignTopLeft() {
+  const overX = Math.max(0, S.pageW - stage.clientWidth);
+  const overY = Math.max(0, S.pageH - stage.clientHeight);
+  S.panX = overX / 2;
+  S.panY = overY / 2;
+}
+
 function onWheel(e) {
   if (!S.doc) return;
   if (e.ctrlKey || e.metaKey) {
     e.preventDefault();
     zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12);
-  } else {
-    e.preventDefault();
-    if (e.shiftKey) S.panX -= e.deltaY;
-    else { S.panX -= e.deltaX; S.panY -= e.deltaY; }
-    applyPan();
+    return;
   }
+  e.preventDefault();
+  if (e.shiftKey) { S.panX -= e.deltaY; applyPan(); return; }
+
+  const overY = Math.max(0, S.pageH - stage.clientHeight);
+  const topEdge = overY / 2 - 1;
+  const bottomEdge = -overY / 2 + 1;
+  const dy = e.deltaY;
+
+  if (overY < 8) {
+    if (dy > 0) goPage(S.page + 1);
+    else if (dy < 0) goPage(S.page - 1);
+    return;
+  }
+  if (dy > 0 && S.panY <= bottomEdge) { goPage(S.page + 1); return; }
+  if (dy < 0 && S.panY >= topEdge) { goPage(S.page - 1); return; }
+  S.panX -= e.deltaX;
+  S.panY = clamp(S.panY - dy, -overY / 2 - 60, overY / 2 + 60);
+  applyPan();
 }
 
 /* ---------------- chrome ---------------- */
@@ -1777,6 +1821,10 @@ function init() {
   }
   liveCanvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove, { passive: false });
+  window.addEventListener('pointermove', (e) => {
+    if (!app.classList.contains('bar-hidden')) return;
+    if (nearBar(e.clientX, e.clientY)) barShow();
+  }, { passive: true });
   window.addEventListener('pointerup', onUp);
   window.addEventListener('pointercancel', onUp);
   liveCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
