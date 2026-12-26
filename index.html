@@ -107,18 +107,22 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .app.dock-left .toolbar .sep,
 .app.dock-right .toolbar .sep{width:auto;height:1px;margin:5px 4px}
 .app.dock-left .toolbar,
-.app.dock-right .toolbar{width:138px}
+.app.dock-right .toolbar{width:42px;padding:4px 3px 6px}
 .app.dock-left .toolbar .tb,
 .app.dock-right .toolbar .tb{
-  flex-direction:row;justify-content:flex-start;height:46px;min-width:0;width:100%;
-  padding:0 10px;gap:9px;
+  flex-direction:row;justify-content:center;height:26px;min-width:0;width:26px;
+  padding:0;gap:0;margin:0 auto;
 }
 .app.dock-left .toolbar .tb span,
 .app.dock-right .toolbar .tb span{font-size:12px}
 .app.dock-left .toolbar .tb.zoom,
 .app.dock-right .toolbar .tb.zoom{justify-content:flex-start;gap:8px}
 .app.dock-left .pagebox,
-.app.dock-right .pagebox{flex-direction:row;gap:6px;padding:6px 4px}
+.app.dock-right .pagebox{flex-direction:column;gap:0;padding:2px 0;align-items:center}
+.app.dock-left .pagebox input,
+.app.dock-right .pagebox input{width:26px;text-align:center}
+.app.dock-left .toolbar .tb.zoom,
+.app.dock-right .toolbar .tb.zoom{width:34px}
 .app.dock-left .swatches,
 .app.dock-right .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:4px 2px;justify-items:center}
 .app.dock-left .sw,
@@ -554,7 +558,7 @@ body,.app{background:#f4f4f4}
 .vscroll .vthumb:hover{background:#9a9a9a}
 .vscroll.hide{display:none}
 
-.inkwheel{width:56px !important;height:56px !important;left:14px !important}
+.inkwheel{width:56px !important;height:56px !important;left:14px }
 .inkwheel .seg{width:16px !important;height:16px !important}
 .inkwheel .seg svg{width:11px !important;height:11px !important}
 .inkwheel .core{width:24px !important;height:24px !important}
@@ -591,10 +595,10 @@ body,.app{background:#f4f4f4}
 .inkwheel .core svg{width:20px !important;height:20px !important}
 .app .panel{left:96px !important}
 
-.inkwheel .sg1{top:5px !important;right:5px !important}
-.inkwheel .sg2{bottom:5px !important;right:5px !important}
-.inkwheel .sg3{bottom:5px !important;left:5px !important}
-.inkwheel .sg4{top:5px !important;left:5px !important}
+.inkwheel .sg1{top:5px ;right:5px }
+.inkwheel .sg2{bottom:5px ;right:5px }
+.inkwheel .sg3{bottom:5px ;left:5px }
+.inkwheel .sg4{top:5px ;left:5px }
 .inkwheel .core svg{stroke:var(--pen,#1f4fa3) !important;color:var(--pen,#1f4fa3) !important}
 
 /* pin the Pen Selection panel beside the wheel (matches the recording) */
@@ -611,7 +615,7 @@ body,.app{background:#f4f4f4}
 /* classic Windows scrollbar + wheel lower-left + window edge, per the recording */
 .vscroll{width:15px !important;background:#f0f0f0 !important;border-left:1px solid #d0d0d0 !important;border-right:1px solid #d0d0d0 !important}
 .vscroll .vthumb{background:#cdcdcd !important;border:1px solid #a8a8a8 !important;border-radius:0 !important}
-.inkwheel{width:80px !important;height:80px !important;top:auto !important;bottom:16% !important;transform:none !important;left:14px !important}
+.inkwheel{width:80px !important;height:80px !important;top:auto ;bottom:16% ;transform:none ;left:14px }
 .inkwheel .seg{width:22px !important;height:22px !important}
 .inkwheel .seg svg{width:14px !important;height:14px !important}
 .inkwheel .core{width:36px !important;height:36px !important}
@@ -619,7 +623,7 @@ body,.app{background:#f4f4f4}
 .app{border:1px solid #9a9a9a !important}
 .app .panel,.app.dock-top .panel,.app.dock-bottom .panel{left:104px !important}
 @media (max-width:640px){
-  .inkwheel{width:64px !important;height:64px !important;bottom:11% !important;left:10px !important}
+  .inkwheel{width:64px !important;height:64px !important;bottom:11% ;left:10px }
   .inkwheel .seg{width:18px !important;height:18px !important}
   .inkwheel .seg svg{width:11px !important;height:11px !important}
   .inkwheel .core{width:30px !important;height:30px !important}
@@ -635,7 +639,7 @@ body,.app{background:#f4f4f4}
    panel 90px -> 180px, wheel 50px -> 100px, bezel 8-15px -> 16-30px        */
 
 .winbar{
-  height:30px !important;min-height:30px !important;
+  height:26px !important;min-height:26px !important;
   display:flex !important;align-items:center !important;gap:8px !important;
   direction:ltr !important;justify-content:flex-start !important;
   background:#f3f1f3 !important;border-bottom:1px solid #d5d3d5 !important;
@@ -691,17 +695,17 @@ body,.app{background:#f4f4f4}
 .ps-fine label{font:11px "Segoe UI",Tahoma,Arial,sans-serif;color:#444;display:flex;flex-direction:column;gap:2px}
 .ps-fine input[type=range]{width:100%}
 
-.inkwheel{width:100px !important;height:100px !important;left:24px !important;bottom:22% !important;top:auto !important;transform:none !important;box-shadow:0 2px 6px rgba(0,0,0,.35) !important}
+.inkwheel{width:100px !important;height:100px !important;left:24px ;bottom:22% ;top:auto ;transform:none ;box-shadow:0 2px 6px rgba(0,0,0,.35) !important}
 .inkwheel .seg{width:26px !important;height:26px !important}
 .inkwheel .seg svg{width:16px !important;height:16px !important;stroke-width:1.6 !important}
 .inkwheel .core{width:32px !important;height:32px !important}
 .inkwheel .core svg{width:18px !important;height:18px !important}
-.inkwheel .sg1{top:7px !important;right:7px !important}
-.inkwheel .sg2{bottom:7px !important;right:7px !important}
-.inkwheel .sg3{bottom:7px !important;left:7px !important}
-.inkwheel .sg4{top:7px !important;left:7px !important}
+.inkwheel .sg1{top:7px ;right:7px }
+.inkwheel .sg2{bottom:7px ;right:7px }
+.inkwheel .sg3{bottom:7px ;left:7px }
+.inkwheel .sg4{top:7px ;left:7px }
 @media (max-width:640px){
-  .inkwheel{width:72px !important;height:72px !important;left:10px !important;bottom:14% !important}
+  .inkwheel{width:72px !important;height:72px !important;left:10px ;bottom:14% }
   .inkwheel .seg{width:20px !important;height:20px !important}
   .inkwheel .seg svg{width:12px !important;height:12px !important}
   .inkwheel .core{width:26px !important;height:26px !important}
@@ -725,10 +729,10 @@ body,.app{background:#f4f4f4}
 
 /* panel sits just above the wheel, left-aligned with it, as in the recording */
 #penPanel{left:18px !important;right:auto !important;top:auto !important;bottom:calc(27% + 108px) !important;transform:none !important}
-.inkwheel{bottom:27% !important}
+.inkwheel{bottom:27% }
 @media (max-width:640px){
   #penPanel{left:8px !important;right:8px !important;bottom:8px !important;top:auto !important;width:auto !important}
-  .inkwheel{bottom:14% !important}
+  .inkwheel{bottom:14% }
 }
 
 /* chrome scales gently with the window: exact at the recording's ~960px, never huge */
@@ -737,10 +741,10 @@ body,.app{background:#f4f4f4}
 .inkwheel .core svg{width:56% !important;height:56% !important}
 .inkwheel .seg{width:26% !important;height:26% !important}
 .inkwheel .seg svg{width:62% !important;height:62% !important}
-.inkwheel .sg1{top:7% !important;right:7% !important}
-.inkwheel .sg2{bottom:7% !important;right:7% !important}
-.inkwheel .sg3{bottom:7% !important;left:7% !important}
-.inkwheel .sg4{top:7% !important;left:7% !important}
+.inkwheel .sg1{top:7% ;right:7% }
+.inkwheel .sg2{bottom:7% ;right:7% }
+.inkwheel .sg3{bottom:7% ;left:7% }
+.inkwheel .sg4{top:7% ;left:7% }
 #penPanel{width:clamp(180px,13vw,216px) !important}
 @media (max-width:640px){
   .inkwheel{width:76px !important;height:76px !important}
@@ -810,6 +814,39 @@ body,.app{background:#f4f4f4}
   .toolbar .zoomval{min-width:44px !important;font-size:11px !important}
 }
 
+/* left column sits under the title bar, like the real viewer */
+.app.dock-left .toolbar-wrap,.app.dock-right .toolbar-wrap{top:26px !important;bottom:0 !important;transform:none !important;height:auto !important;align-items:flex-start !important}
+.app.dock-left .toolbar-wrap{left:0 !important}
+.app.dock-right .toolbar-wrap{right:0 !important;left:auto !important}
+.app.dock-left .toolbar,.app.dock-right .toolbar{width:38px;max-height:100%;overflow-y:auto;scrollbar-width:none}
+.app.dock-left .toolbar::-webkit-scrollbar,.app.dock-right .toolbar::-webkit-scrollbar{width:0}
+
+/* fit the whole column in the window height, like the original */
+.app.dock-left .toolbar .tb,.app.dock-right .toolbar .tb{height:24px !important;width:24px !important;min-width:24px !important}
+.app.dock-left .toolbar .sep,.app.dock-right .toolbar .sep{width:26px !important;height:1px !important;margin:2px auto !important}
+.app.dock-left .toolbar .tb.zoom,.app.dock-right .toolbar .tb.zoom{width:34px !important;height:20px !important;font-size:10.5px !important}
+.app.dock-left .toolbar .tb.caret,.app.dock-right .toolbar .tb.caret{height:12px !important}
+.app.dock-left .toolbar,.app.dock-right .toolbar{padding:3px 2px 4px !important}
+
+/* column fits the window height and the ink wheel clears it */
+.app.dock-left .toolbar .sep,.app.dock-right .toolbar .sep{margin:1px auto !important}
+.app.dock-left .toolbar,.app.dock-right .toolbar{padding:2px 2px 3px !important}
+.app.dock-left .inkwheel{left:62px}
+.app.dock-left .pagebox span,.app.dock-left .pagebox #pageCount{font-size:9px !important}
+
+/* title bar reads left to right like the Windows frame */
+.winbar{direction:ltr}
+.winbar .wb-doc{direction:ltr}
+
+/* wheel position: base left, nudged right when the toolbar is a left column */
+.inkwheel{left:24px}
+.app.dock-left .inkwheel{left:62px}
+.app.dock-right .inkwheel{left:24px}
+
+/* small surround between the left column and the page, like the frame */
+.app.dock-left .viewport{padding-left:6px}
+.app.dock-right .viewport{padding-right:6px}
+
 </style>
 </head>
 <body>
@@ -820,6 +857,7 @@ body,.app{background:#f4f4f4}
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.2L15.6 5.2a1.9 1.9 0 0 1 2.7 0l1.5 1.5a1.9 1.9 0 0 1 0 2.7L9.2 19 5 20z"/><path d="M14.3 6.5l3.2 3.2"/></symbol>
     <symbol id="i-highlighter" viewBox="0 0 24 24"><path d="M6 15.5l6.2-9.2a1.8 1.8 0 0 1 2.5-.4l3.6 2.4a1.8 1.8 0 0 1 .4 2.5l-6.2 9.2z"/><path d="M5.2 15.2l5.6 3.8"/><path d="M3.5 20.5h17"/></symbol>
     <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 19.5H20"/><path d="M4.6 15.4l7.2-7.2a1.6 1.6 0 0 1 2.3 0l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-4.6 4.6a1.6 1.6 0 0 1-2.3 0l-6.2-6.2a1.6 1.6 0 0 1 0-2.3z"/></symbol>
+    <symbol id="i-select" viewBox="0 0 18 18"><path d="M4 2.6v12.2l3.1-2.9 2 4.1 2.2-1-2-4h4.3z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h9.5a5.5 5.5 0 0 1 0 11H8"/><path d="M7.5 6.5L4 10l3.5 3.5"/></symbol>
     <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 10h-9.5a5.5 5.5 0 0 0 0 11H16"/><path d="M16.5 6.5L20 10l-3.5 3.5"/></symbol>
     <symbol id="i-fit" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M8 9.5V8h2M16 9.5V8h-2M8 14.5V16h2M16 14.5V16h-2"/></symbol>
@@ -854,8 +892,8 @@ body,.app{background:#f4f4f4}
 
   <div class="winbar" id="winbar">
     <span class="wb-ico"><svg><use href="#i-file"/></svg></span>
-    <span class="wb-cap">Tool Mode</span>
-    <span class="wb-doc"><span class="wb-name" id="wbName">ورّاقة</span><span class="wb-sep">·</span><span class="wb-page" id="wbPage"></span></span>
+    <span class="wb-cap">ورّاقة</span>
+    <span class="wb-doc"><span class="wb-sep">-</span><span class="wb-name" id="wbName">بدون ملف</span><span class="wb-page" id="wbPage" hidden></span></span>
     <span class="wb-btns">
       <button class="wbtn" id="wbMin" title="تصغير" aria-label="تصغير"><svg><use href="#i-min"/></svg></button>
       <button class="wbtn" id="wbMax" title="تكبير" aria-label="تكبير"><svg class="ic-max"><use href="#i-max"/></svg><svg class="ic-restore" hidden><use href="#i-restore"/></svg></button>
@@ -955,6 +993,8 @@ body,.app{background:#f4f4f4}
         <div class="ps-row">
           <button class="ps-b seg" data-tool="pen" title="قلم"><svg><use href="#i-pen"/></svg></button>
           <button class="ps-b seg" data-tool="highlighter" title="هايلايتر"><svg><use href="#i-highlighter"/></svg></button>
+          <button class="ps-b seg" data-tool="eraser" title="ممحاة"><svg><use href="#i-eraser"/></svg></button>
+          <button class="ps-b seg" data-tool="select" title="تحديد (V)"><svg><use href="#i-select"/></svg></button>
           <span class="ps-gap"></span>
           <button class="ps-b" id="psMore" title="سماكة وشفافية"><svg><use href="#i-more"/></svg></button>
         </div>
@@ -1028,7 +1068,7 @@ const S = {
   widthIdx: 1, opacity: 1, eraserSize: 18,
   strokes: new Map(),
   undo: [], redo: [],
-  dock: 'top',
+  dock: 'left',
   dpr: Math.min(window.devicePixelRatio || 1, 2.5),
   vp: null, vp2: null, gap: 0, leftW: 0, pageW: 0, pageH: 0,
   password: null, busy: false, pdfCanvasEl: null
@@ -1429,6 +1469,9 @@ function undo() {
     const arr = strokesOf(e.page);
     e.items.slice().sort((a, b) => a.idx - b.idx).forEach((it) => arr.splice(it.idx, 0, it.stroke));
     S.redo.push(e);
+  } else if (e.type === 'move') {
+    e.items.forEach((it) => { it.after = it.s.pts.slice(); it.s.pts = it.pts.slice(); });
+    S.redo.push(e);
   }
   if (e.page === S.page) redrawInk();
   updateChrome();
@@ -1446,6 +1489,9 @@ function redo() {
       const i = arr.indexOf(it.stroke);
       if (i >= 0) arr.splice(i, 1);
     });
+    S.undo.push(e);
+  } else if (e.type === 'move') {
+    e.items.forEach((it) => { if (it.after) it.s.pts = it.after.slice(); });
     S.undo.push(e);
   }
   if (e.page === S.page) redrawInk();
@@ -1511,6 +1557,85 @@ function isPalm(e) {
   return false;
 }
 
+/* ---------------- selection ---------------- */
+let selDrag = null;
+let selBox = null;
+let selStrokes = [];
+
+function strokeHit(hp, lx, ly) {
+  const arr = strokesOf(hp.page);
+  const tol = 8;
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const st = arr[i];
+    const n = st.pts.length / 2;
+    for (let k = 0; k < n; k++) {
+      const v = vpt(hp.vp, st.pts[k * 2], st.pts[k * 2 + 1]);
+      const dx = v.x - lx, dy = v.y - ly;
+      if (dx * dx + dy * dy <= tol * tol) return st;
+    }
+  }
+  return null;
+}
+
+function strokeInBox(st, vp, box) {
+  const n = st.pts.length / 2;
+  for (let k = 0; k < n; k++) {
+    const v = vpt(vp, st.pts[k * 2], st.pts[k * 2 + 1]);
+    if (v.x >= box.x0 && v.x <= box.x1 && v.y >= box.y0 && v.y <= box.y1) return true;
+  }
+  return false;
+}
+
+function boundsOf(list, vp) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  list.forEach((st) => {
+    const n = st.pts.length / 2;
+    for (let k = 0; k < n; k++) {
+      const v = vpt(vp, st.pts[k * 2], st.pts[k * 2 + 1]);
+      if (v.x < x0) x0 = v.x;
+      if (v.y < y0) y0 = v.y;
+      if (v.x > x1) x1 = v.x;
+      if (v.y > y1) y1 = v.y;
+    }
+  });
+  if (!isFinite(x0)) return null;
+  return { x0: x0 - 4, y0: y0 - 4, x1: x1 + 4, y1: y1 + 4 };
+}
+
+function drawSelBox(box, dx) {
+  clearLive();
+  if (!box) return;
+  const x = Math.min(box.x0, box.x1), y = Math.min(box.y0, box.y1);
+  const w = Math.abs(box.x1 - box.x0), h = Math.abs(box.y1 - box.y0);
+  liveCtx.save();
+  if (dx) liveCtx.translate(dx, 0);
+  liveCtx.fillStyle = 'rgba(31,79,163,.07)';
+  liveCtx.strokeStyle = '#1f4fa3';
+  liveCtx.lineWidth = 1;
+  liveCtx.setLineDash([4, 3]);
+  liveCtx.fillRect(x, y, w, h);
+  liveCtx.strokeRect(x + 0.5, y + 0.5, w, h);
+  liveCtx.restore();
+}
+
+function clearSelection() {
+  selDrag = null; selBox = null; selStrokes = [];
+  clearLive();
+}
+
+function deleteSelection() {
+  if (!selStrokes.length) return;
+  const arr = strokesOf(S.page);
+  const items = [];
+  selStrokes.forEach((st) => {
+    const idx = arr.indexOf(st);
+    if (idx >= 0) { arr.splice(idx, 1); items.push({ stroke: st, idx }); }
+  });
+  if (items.length) pushUndo({ type: 'erase', page: S.page, items });
+  selStrokes = []; selBox = null;
+  clearLive(); redrawInk(); updateChrome();
+}
+
 function onDown(e) {
   if (!S.doc || !S.vp) return;
   if (e.pointerType === 'pen') lastPenAt = performance.now();
@@ -1527,6 +1652,22 @@ function onDown(e) {
 
   const p = localPt(e);
   const hp = hitPage(p.x);
+  if (S.tool === 'select') {
+    const lx = p.x - hp.dx;
+    const hit = strokeHit(hp, lx, p.y);
+    if (hit) {
+      if (!selStrokes.includes(hit)) selStrokes = [hit];
+      selDrag = { mode: 'move', hp, start: p, orig: selStrokes.map((st) => ({ s: st, pts: st.pts.slice() })) };
+      selBox = null;
+      drawSelBox(boundsOf(selStrokes, hp.vp), hp.dx);
+    } else {
+      selDrag = { mode: 'marquee', hp, start: p, box: { x0: lx, y0: p.y, x1: lx, y1: p.y } };
+      selStrokes = []; selBox = null;
+      clearLive();
+    }
+    e.preventDefault();
+    return;
+  }
   if (S.tool === 'eraser') {
     erasing = { items: [], page: hp.page, vp: hp.vp, dx: hp.dx };
     const got = eraseAt(p.x - hp.dx, p.y, hp.vp, hp.page);
@@ -1556,6 +1697,25 @@ function onMove(e) {
     rec.x = e.clientX; rec.y = e.clientY;
   }
   if (gesture) { updateGesture(); return; }
+
+  if (selDrag) {
+    const p = localPt(e);
+    const lx = p.x - selDrag.hp.dx;
+    if (selDrag.mode === 'marquee') {
+      selDrag.box.x1 = lx; selDrag.box.y1 = p.y;
+      drawSelBox(selDrag.box, selDrag.hp.dx);
+    } else {
+      const k = 1 / selDrag.hp.vp.scale;
+      const dx = (p.x - selDrag.start.x) * k, dy = (p.y - selDrag.start.y) * k;
+      selDrag.orig.forEach((o) => {
+        for (let i = 0; i < o.pts.length; i += 2) { o.s.pts[i] = o.pts[i] + dx; o.s.pts[i + 1] = o.pts[i + 1] + dy; }
+      });
+      redrawInk();
+      drawSelBox(boundsOf(selStrokes, selDrag.hp.vp), selDrag.hp.dx);
+    }
+    e.preventDefault();
+    return;
+  }
 
   const p = localPt(e);
   if (drawing) {
@@ -1589,6 +1749,25 @@ function onUp(e) {
   pointers.delete(e.pointerId);
   if (gesture) {
     if (pointers.size < 2) endGesture();
+    return;
+  }
+  if (selDrag) {
+    const hp = selDrag.hp;
+    if (selDrag.mode === 'marquee') {
+      const b = selDrag.box;
+      const box = { x0: Math.min(b.x0, b.x1), y0: Math.min(b.y0, b.y1), x1: Math.max(b.x0, b.x1), y1: Math.max(b.y0, b.y1) };
+      if (Math.abs(box.x1 - box.x0) > 4 || Math.abs(box.y1 - box.y0) > 4) {
+        selStrokes = strokesOf(hp.page).filter((st) => strokeInBox(st, hp.vp, box));
+        selBox = box;
+      }
+      drawSelBox(selBox, hp.dx);
+    } else {
+      const moved = selDrag.orig.some((o) => o.pts.some((v, i) => Math.abs(v - o.s.pts[i]) > 0.01));
+      if (moved) pushUndo({ type: 'move', page: hp.page, items: selDrag.orig });
+      drawSelBox(boundsOf(selStrokes, hp.vp), hp.dx);
+    }
+    selDrag = null;
+    updateChrome();
     return;
   }
   if (drawing) {
@@ -1862,6 +2041,7 @@ function setWidth(i) {
 function setTool(t) {
   if (t === 'eraser') S.tool = 'eraser';
   else S.tool = t;
+  if (t !== 'select') clearSelection();
   savePrefs(); syncPenPanel(); updateChrome();
 }
 
@@ -1952,8 +2132,12 @@ async function renderThumb(el) {
 /* ---------------- dock ---------------- */
 function applyDock() {
   if (!toolbarWrap) return;
-  toolbarWrap.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
-  toolbarWrap.classList.add('dock-' + (S.dock || 'top'));
+  const cls = ['dock-top', 'dock-bottom', 'dock-left', 'dock-right'];
+  toolbarWrap.classList.remove(...cls);
+  app.classList.remove(...cls);
+  const d = 'dock-' + (S.dock || 'left');
+  toolbarWrap.classList.add(d);
+  app.classList.add(d);
   measureBar();
 }
 
@@ -2245,14 +2429,16 @@ function onKey(e) {
   if (e.key === '0') { fitTo('page'); return; }
   if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); goPage(S.page + (e.key === 'ArrowUp' ? -1 : 1)); return; }
   if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); goPage(S.page + (e.key === 'ArrowDown' ? 1 : -1)); return; }
-  if (e.key === 'Escape') { closeMenu(); closeModal(); }
+  if (e.key === 'Escape') { closeMenu(); closeModal(); clearSelection(); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selStrokes.length && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    e.preventDefault(); deleteSelection(); return;
+  }
 }
 
 /* ---------------- init ---------------- */
 function init() {
   loadPrefs();
   if (!localStorage.getItem(STORE) && window.innerWidth <= 640) S.dock = 'bottom';
-  app.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
 
   buildPenPanel();
   wireToolbar();
@@ -2387,7 +2573,7 @@ function init() {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* offline cache unavailable */ });
   }
 
-  window.__warraqa = { S, openFile, loadBytes, goPage, setScale, setTool, setDock, fitTo, savePdf, buildAnnotatedBytes, render, redrawInk, paintStroke, inkCtx, liveCtx, inkCanvas, liveCanvas };
+  window.__warraqa = { S, openFile, loadBytes, goPage, setScale, setTool, setDock, fitTo, savePdf, getSelection: () => selStrokes.slice(), deleteSelection, clearSelection, buildAnnotatedBytes, render, redrawInk, paintStroke, inkCtx, liveCtx, inkCanvas, liveCanvas };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
