@@ -642,13 +642,13 @@ body,.app{background:#f4f4f4}
   height:26px !important;min-height:26px !important;
   display:flex !important;align-items:center !important;gap:8px !important;
   direction:ltr !important;justify-content:flex-start !important;
-  background:#f3f1f3 !important;border-bottom:1px solid #d5d3d5 !important;
+  background:#c1d2e6 !important;border-bottom:1px solid #6c767b !important;
   padding:0 0 0 6px !important;font-family:"Segoe UI",Tahoma,Arial,sans-serif !important;
   position:relative;z-index:12;
 }
 .winbar .wb-ico{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex:none}
 .winbar .wb-ico svg{width:14px;height:14px;stroke:#5a5a5a;fill:none;stroke-width:1.6}
-.winbar .wb-cap{font-size:12px;font-weight:600;color:#3c3a3c;white-space:nowrap}
+.winbar .wb-cap{font-size:12px;font-weight:600;color:#1b1b1b;white-space:nowrap}
 .winbar .wb-doc{direction:rtl;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6a686a;margin-left:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .winbar .wb-btns{margin-left:auto;display:flex;align-items:stretch;height:30px;flex:none}
 .wbtn{width:34px;height:30px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:0}
@@ -657,11 +657,11 @@ body,.app{background:#f4f4f4}
 .wbtn.wclose:hover{background:#c8102e}
 .wbtn.wclose:hover svg{stroke:#fff}
 
-.viewport{padding:16px 22px 16px 26px !important;background:#868586 !important}
-.stage{background:#868586 !important}
-.page-box{border:1px solid #4f4f4f !important;box-shadow:0 2px 7px rgba(0,0,0,.38) !important;background:#fff !important}
+.viewport{padding:16px 22px 16px 26px !important;background:#e7e7e7 !important}
+.stage{background:#e7e7e7 !important}
+.page-box{border:1px solid #7f7f7f !important;box-shadow:none !important;background:#fff !important}
 
-.vscroll{width:17px !important;background:#f0f0f0 !important;border:1px solid #a8a8a8 !important;border-radius:0 !important;top:0 !important;bottom:0 !important;right:0 !important}
+.vscroll{width:17px !important;background:#f0f0f0 !important;border:1px solid #7f7f7f !important;border-radius:0 !important;top:0 !important;bottom:0 !important;right:0 !important}
 .vscroll .varrow{position:absolute;left:0;width:100%;height:17px;background:#f0f0f0;border:0;cursor:pointer;padding:0;z-index:3;border-radius:0}
 .vscroll .varrow.up{top:0;border-bottom:1px solid #a8a8a8}
 .vscroll .varrow.down{bottom:0;border-top:1px solid #a8a8a8}
@@ -830,7 +830,9 @@ body,.app{background:#f4f4f4}
 
 /* column fits the window height and the ink wheel clears it */
 .app.dock-left .toolbar .sep,.app.dock-right .toolbar .sep{margin:1px auto !important}
-.app.dock-left .toolbar,.app.dock-right .toolbar{padding:2px 2px 3px !important}
+.app.dock-left .toolbar,.app.dock-right .toolbar{padding:2px 2px 3px !important;background:#f3f3f3 !important;border:0 !important;box-shadow:none !important;border-radius:0 !important}
+.app.dock-left .toolbar-wrap{border-right:1px solid #7f7f7f}
+.app.dock-right .toolbar-wrap{border-left:1px solid #7f7f7f}
 .app.dock-left .inkwheel{left:62px}
 .app.dock-left .pagebox span,.app.dock-left .pagebox #pageCount{font-size:9px !important}
 
@@ -854,6 +856,10 @@ body,.app{background:#f4f4f4}
   .app.dock-left .toolbar,.app.dock-right .toolbar{flex-direction:column !important;width:38px !important;overflow-y:auto !important;overflow-x:hidden !important;flex-wrap:nowrap !important}
   .app.dock-left .toolbar .tb,.app.dock-right .toolbar .tb{width:24px !important;min-width:24px !important;height:24px !important}
 }
+
+/* 6px of surround between the column edge and the page, as in the frame */
+.app.dock-left .page-box{margin-left:6px}
+.app.dock-right .page-box{margin-right:6px}
 
 </style>
 </head>
@@ -1283,7 +1289,7 @@ async function render() {
     }
     if (token !== renderToken) return;
     ctx.drawImage(cv2, w * dpr, 0, w2 * dpr, h2 * dpr);
-    ctx.fillStyle = '#868586';
+    ctx.fillStyle = '#e7e7e7';
     ctx.fillRect(w * dpr, 0, gap * dpr, cv.height);
     ctx.fillStyle = '#4f4f4f';
     ctx.fillRect(Math.max(0, w * dpr - 1), 0, 1, cv.height);
