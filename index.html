@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="ورّاقة — عارض ملفات PDF للكتابة والرسم فوق الصفحات، بواجهة على شكل SMART Ink Document Viewer">
 <title>ورّاقة — اكتب فوق ملفات PDF</title>
-
-
-
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{
   --bg:#e9ebee;
@@ -495,6 +495,130 @@ input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;b
 .toolbar-wrap{transition:opacity .18s ease}
 .app.bar-hidden .toolbar-wrap{opacity:0;pointer-events:none}
 
+/* ============================================================
+   Chromeless: the page and the ink wheel only.
+   Controls live behind a discreet top handle.
+   ============================================================ */
+:root{--bg:#f4f4f4}
+body,.app{background:#f4f4f4}
+.stage{background:#f4f4f4}
+
+.winbar{
+  flex:none;display:flex;align-items:center;gap:7px;height:26px;padding:0 10px;
+  background:#f3f1f3;border-bottom:1px solid #d6d6d6;color:#4a4a4a;
+  font-size:11.5px;user-select:none;
+}
+.winbar .wb-icon{width:13px;height:13px;color:#6d6d6d;flex:none}
+.winbar .wb-name{font-weight:600;color:#333;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.winbar .wb-sep{color:#b3b3b3}
+.winbar .wb-page{color:#6d6d6d}
+
+.page-box{box-shadow:0 0 0 1px #8f8f8f !important;border:0 !important}
+.viewport{padding:0}
+
+.edge-handle{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:12;
+  width:66px;height:15px;padding:0;border:1px solid #cfcfcf;border-top:0;
+  border-radius:0 0 7px 7px;background:#e6e6e6;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:3px;opacity:.75;
+  transition:opacity .15s ease,background .15s ease;
+}
+.edge-handle:hover{opacity:1;background:#dcdcdc}
+.edge-handle i{width:3px;height:3px;border-radius:50%;background:#8a8a8a;display:block}
+.app.panel-open .edge-handle{opacity:0;pointer-events:none}
+
+.toolbar-wrap{
+  position:absolute !important;top:0;left:50%;transform:translate(-50%,-120%);
+  z-index:25;padding:0 !important;transition:transform .16s ease;
+  display:flex !important;justify-content:center;
+}
+.toolbar-wrap[hidden]{display:none !important}
+.app.panel-open .toolbar-wrap{transform:translate(-50%,6px)}
+.toolbar{
+  background:#fbfbfb !important;border:1px solid #b9b9b9 !important;border-radius:3px !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.18) !important;padding:3px !important;
+  flex-wrap:wrap;max-width:min(96vw,760px);justify-content:center;
+}
+.tb{min-width:32px !important;width:32px !important;height:30px !important}
+.tb svg{width:16px !important;height:16px !important}
+.sep{margin:2px 2px !important}
+
+.vscroll{
+  position:absolute;top:2px;right:2px;bottom:2px;width:11px;z-index:9;
+  background:transparent;border-radius:6px;touch-action:none;
+}
+.vscroll .vthumb{
+  position:absolute;right:1px;width:9px;border-radius:5px;background:#b9b9b9;
+  min-height:26px;cursor:pointer;
+}
+.vscroll .vthumb:hover{background:#9a9a9a}
+.vscroll.hide{display:none}
+
+.inkwheel{width:56px !important;height:56px !important;left:14px !important}
+.inkwheel .seg{width:16px !important;height:16px !important}
+.inkwheel .seg svg{width:11px !important;height:11px !important}
+.inkwheel .core{width:24px !important;height:24px !important}
+.inkwheel .core svg{width:16px !important;height:16px !important}
+.inkwheel .sg1{top:3px;right:3px}
+.inkwheel .sg2{bottom:3px;right:3px}
+.inkwheel .sg3{bottom:3px;left:3px}
+.inkwheel .sg4{top:3px;left:3px}
+
+.panel{left:auto !important;right:auto !important;bottom:auto !important;top:auto !important}
+.app .panel{position:absolute;left:78px;top:50%;transform:translateY(-50%)}
+@media (max-width:640px){
+  .app .panel{left:8px;right:8px;top:auto;bottom:8px;transform:none;width:auto !important}
+}
+
+/* the control panel is always a horizontal floating card */
+.toolbar-wrap .toolbar{
+  flex-direction:row !important;width:auto !important;max-height:none !important;
+  overflow:visible !important;align-items:center;
+}
+.toolbar-wrap .toolbar .sep{width:1px !important;height:18px !important;margin:0 3px !important}
+.toolbar-wrap .pagebox{flex-direction:row !important;gap:4px !important}
+
+
+/* closer to the recording: page inside a light bezel, window-style title bar on the left */
+.viewport{padding:8px 14px 8px 8px !important;background:#ececec !important}
+.stage{background:#ececec !important}
+.winbar{justify-content:flex-start !important;direction:ltr !important}
+.winbar .wb-name,.winbar .wb-page,.winbar .wb-sep{direction:rtl}
+.inkwheel{width:72px !important;height:72px !important}
+.inkwheel .seg{width:20px !important;height:20px !important}
+.inkwheel .seg svg{width:13px !important;height:13px !important}
+.inkwheel .core{width:32px !important;height:32px !important}
+.inkwheel .core svg{width:20px !important;height:20px !important}
+.app .panel{left:96px !important}
+
+.inkwheel .sg1{top:5px !important;right:5px !important}
+.inkwheel .sg2{bottom:5px !important;right:5px !important}
+.inkwheel .sg3{bottom:5px !important;left:5px !important}
+.inkwheel .sg4{top:5px !important;left:5px !important}
+.inkwheel .core svg{stroke:var(--pen,#1f4fa3) !important;color:var(--pen,#1f4fa3) !important}
+
+/* pin the Pen Selection panel beside the wheel (matches the recording) */
+.app .panel,.app.dock-top .panel,.app.dock-bottom .panel,.app.dock-left .panel,.app.dock-right .panel{
+  left:96px !important;right:auto !important;top:50% !important;bottom:auto !important;
+  transform:translateY(-50%) !important;max-height:calc(100% - 40px) !important;
+}
+@media (max-width:640px){
+  .app .panel,.app.dock-top .panel,.app.dock-bottom .panel{
+    left:8px !important;right:8px !important;top:auto !important;bottom:8px !important;transform:none !important;
+  }
+}
+
+/* classic Windows scrollbar + wheel lower-left + window edge, per the recording */
+.vscroll{width:15px !important;background:#f0f0f0 !important;border-left:1px solid #d0d0d0 !important;border-right:1px solid #d0d0d0 !important}
+.vscroll .vthumb{background:#cdcdcd !important;border:1px solid #a8a8a8 !important;border-radius:0 !important}
+.inkwheel{width:80px !important;height:80px !important;top:auto !important;bottom:16% !important;transform:none !important;left:14px !important}
+.inkwheel .seg{width:22px !important;height:22px !important}
+.inkwheel .seg svg{width:14px !important;height:14px !important}
+.inkwheel .core{width:36px !important;height:36px !important}
+.inkwheel .core svg{width:22px !important;height:22px !important}
+.app{border:1px solid #9a9a9a !important}
+.app .panel,.app.dock-top .panel,.app.dock-bottom .panel{left:104px !important}
+
 </style>
 </head>
 <body>
@@ -529,6 +653,13 @@ input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;b
 
 <div class="app dock-left" id="app">
 
+  <div class="winbar" id="winbar">
+    <svg class="wb-icon"><use href="#i-file"/></svg>
+    <span class="wb-name" id="wbName">ورّاقة</span>
+    <span class="wb-sep">—</span>
+    <span class="wb-page" id="wbPage"></span>
+  </div>
+
 
   <div class="body" id="body">
 
@@ -541,6 +672,9 @@ input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;b
         </div>
       </div>
 
+
+      <button class="edge-handle" id="edgeHandle" title="أدوات الملف والعرض" aria-label="أدوات الملف والعرض"><i></i><i></i><i></i></button>
+      <div class="vscroll" id="vscroll"><div class="vthumb" id="vthumb"></div></div>
 
       <div class="inkwheel" id="inkWheel" title="أدوات الحبر">
         <button class="seg sg1" data-tool="pen" title="قلم"><svg><use href="#i-pen"/></svg></button>
@@ -563,7 +697,7 @@ input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;b
       <div class="spinner" id="spinner" hidden><span></span></div>
     </main>
 
-    <div class="toolbar-wrap" id="toolbarWrap">
+    <div class="toolbar-wrap" id="toolbarWrap" hidden>
       <nav class="toolbar" id="toolbar" role="toolbar" aria-label="شريط أدوات عارض المستندات">
 
         <button class="tb" data-act="open" title="فتح ملف PDF (Ctrl+O)"><svg><use href="#i-open"/></svg><span>فتح</span></button>
@@ -612,7 +746,6 @@ input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;b
 
         <button class="tb opt" data-act="help" title="مساعدة"><svg><use href="#i-help"/></svg><span>مساعدة</span></button>
         <button class="tb opt" data-act="info" title="عن البرنامج"><svg><use href="#i-info"/></svg><span>عن</span></button>
-        <button class="tb opt" data-act="dock" title="مكان شريط الأدوات"><svg><use href="#i-dock"/></svg><span>ترتيب</span></button>
         <button class="tb only-narrow" data-act="more" title="المزيد"><svg><use href="#i-more"/></svg><span>المزيد</span></button>
 
       </nav>
@@ -811,6 +944,7 @@ async function loadBytes(buf, name, password) {
   S.needAlign = true;
   await render();
   updateChrome();
+  hintOnce();
 }
 
 /* ---------------- render current page ---------------- */
@@ -884,12 +1018,26 @@ function sizeInk(w, h, dpr) {
 }
 
 /* ---------------- pan / zoom ---------------- */
+function updateScrollbar() {
+  const bar = $('#vscroll'); const thumb = $('#vthumb');
+  if (!bar || !thumb) return;
+  const V = stage.clientHeight, T = bar.clientHeight;
+  if (!S.doc || S.pageH <= V + 2 || T < 40) { bar.classList.add('hide'); return; }
+  bar.classList.remove('hide');
+  const over = S.pageH - V;
+  const h = Math.max(26, Math.round(T * V / S.pageH));
+  const f = clamp((over / 2 - S.panY) / over, 0, 1);
+  thumb.style.height = h + 'px';
+  thumb.style.top = Math.round(f * (T - h)) + 'px';
+}
+
 function applyPan() {
   const overX = Math.max(0, (S.pageW * 1) - stage.clientWidth);
   const overY = Math.max(0, (S.pageH * 1) - stage.clientHeight);
   S.panX = clamp(S.panX, -(overX / 2 + 60), overX / 2 + 60);
   S.panY = clamp(S.panY, -(overY / 2 + 60), overY / 2 + 60);
   pageBox.style.transform = `translate(${S.panX}px, ${S.panY}px)`;
+  updateScrollbar();
 }
 
 function setScale(next, fit) {
@@ -928,6 +1076,7 @@ async function goPage(n) {
   S.needAlign = true;
   await render();
   updateChrome();
+  hintOnce();
 }
 
 /* ---------------- ink data ---------------- */
@@ -1268,6 +1417,34 @@ function onWheel(e) {
   applyPan();
 }
 
+/* ---------------- control panel ---------------- */
+let panelTimer = 0;
+function openPanel() {
+  const w = $('#toolbarWrap');
+  if (!w) return;
+  w.hidden = false;
+  app.classList.add('panel-open');
+  clearTimeout(panelTimer);
+  panelTimer = setTimeout(() => { closePanel(); }, 5000);
+}
+function closePanel() {
+  app.classList.remove('panel-open');
+  clearTimeout(panelTimer);
+  const w = $('#toolbarWrap');
+  if (w) setTimeout(() => { if (!app.classList.contains('panel-open')) w.hidden = true; }, 200);
+}
+function togglePanel2() {
+  if (app.classList.contains('panel-open')) closePanel(); else openPanel();
+}
+
+function hintOnce() {
+  try {
+    if (localStorage.getItem('warraqa.hint')) return;
+    localStorage.setItem('warraqa.hint', '1');
+  } catch (e) { /* ignore */ }
+  setTimeout(() => toast('الشريط الصغير فوق بيفتح أدوات الفتح والحفظ والتكبير', 5200), 900);
+}
+
 /* ---------------- chrome ---------------- */
 function updateChrome() {
   const pct = Math.round(S.scale * 100);
@@ -1287,7 +1464,8 @@ function updateChrome() {
   const wheel = $('#inkWheel');
   if (wheel) {
     const ink = S.tool === 'highlighter' ? S.hlColor : S.color;
-    wheel.style.setProperty('--wheel', ink);
+    wheel.style.setProperty('--wheel', '#c8102e');
+    wheel.style.setProperty('--pen', ink);
     wheel.style.setProperty('--pen', S.tool === 'highlighter' ? '#7a5b00' : '#1f4fa3');
     wheel.querySelectorAll('.seg').forEach((b) => b.classList.toggle('on', b.dataset.tool === S.tool));
   }
@@ -1298,6 +1476,11 @@ function updateChrome() {
   if (u) u.disabled = !S.undo.length;
   if (r) r.disabled = !S.redo.length;
   if (S.doc && $('#fmeta')) $('#fmeta').textContent = `صفحة ${S.page} من ${S.numPages}`;
+  const wbName = $('#wbName'), wbPage = $('#wbPage');
+  if (wbName && S.doc) {
+    wbName.textContent = S.name;
+    wbPage.textContent = `صفحة ${S.page} من ${S.numPages}`;
+  }
 }
 
 /* ---------------- menu ---------------- */
@@ -1500,6 +1683,7 @@ async function renderThumb(el) {
 
 /* ---------------- dock ---------------- */
 function setDock(pos) {
+  return;
   S.dock = pos;
   app.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
   app.classList.add('dock-' + pos);
@@ -1779,7 +1963,6 @@ function init() {
   loadPrefs();
   if (!localStorage.getItem(STORE) && window.innerWidth <= 640) S.dock = 'bottom';
   app.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
-  app.classList.add('dock-' + S.dock);
 
   buildPenPanel();
   wireToolbar();
@@ -1793,6 +1976,32 @@ function init() {
   });
   $('#emptyOpen').addEventListener('click', () => $('#fileInput').click());
 
+  const handle = $('#edgeHandle');
+  if (handle) handle.addEventListener('click', (e) => { e.stopPropagation(); togglePanel2(); });
+  stage.addEventListener('pointermove', (e) => {
+    if (!S.doc) return;
+    const r = stage.getBoundingClientRect();
+    if (e.clientY - r.top < 26 && !app.classList.contains('panel-open')) openPanel();
+  }, { passive: true });
+  stage.addEventListener('pointerdown', () => { if (app.classList.contains('panel-open')) closePanel(); }, true);
+  const vs = $('#vscroll');
+  if (vs) {
+    let drag = null;
+    vs.addEventListener('pointerdown', (e) => {
+      const T = vs.clientHeight, th = $('#vthumb').offsetHeight;
+      drag = { y: e.clientY, pan: S.panY, span: Math.max(1, T - th), over: Math.max(1, S.pageH - stage.clientHeight) };
+      try { vs.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      e.preventDefault();
+    });
+    vs.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dy = e.clientY - drag.y;
+      S.panY = clamp(drag.pan - (dy / drag.span) * drag.over, -drag.over / 2 - 60, drag.over / 2 + 60);
+      applyPan();
+      e.preventDefault();
+    });
+    vs.addEventListener('pointerup', () => { drag = null; });
+  }
   const wheelEl = $('#inkWheel');
   if (wheelEl) {
     let drag = null;
