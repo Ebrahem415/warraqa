@@ -798,6 +798,18 @@ body,.app{background:#f4f4f4}
   .toolbar-wrap.dock-left .toolbar,.toolbar-wrap.dock-right .toolbar{flex-direction:row !important;overflow-x:auto !important}
 }
 
+/* narrow screens: the toolbar spans the width and wraps into rows instead of stacking */
+@media (max-width:640px){
+  .toolbar-wrap.dock-top,.toolbar-wrap.dock-bottom{left:6px !important;right:6px !important;transform:none !important;justify-content:center !important}
+  .toolbar-wrap.dock-top{top:36px !important;bottom:auto !important}
+  .toolbar-wrap.dock-bottom{top:auto !important;bottom:14px !important}
+  .app.panel-open .toolbar-wrap{transform:none !important}
+  .toolbar{max-width:100% !important;width:100% !important;flex-wrap:wrap !important;justify-content:center !important;row-gap:2px !important}
+  .toolbar .tb{width:28px !important;min-width:28px !important;height:28px !important}
+  .toolbar .sep{height:16px !important;margin:0 2px !important}
+  .toolbar .zoomval{min-width:44px !important;font-size:11px !important}
+}
+
 </style>
 </head>
 <body>
