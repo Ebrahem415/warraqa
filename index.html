@@ -747,32 +747,87 @@ body,.app{background:#f4f4f4}
   #penPanel{width:auto !important}
 }
 
+/* --- Document Viewer toolbar: small grey icon-only buttons in the sheet's order --- */
+.toolbar{
+  display:flex !important;align-items:center !important;gap:2px !important;
+  padding:4px 5px !important;background:#f3f1f3 !important;
+  border:1px solid #a8a8a8 !important;border-radius:0 !important;
+  box-shadow:0 2px 7px rgba(0,0,0,.2) !important;
+}
+.toolbar .tb{
+  width:26px !important;height:26px !important;min-width:26px !important;
+  padding:0 !important;border:1px solid transparent !important;background:transparent !important;
+  border-radius:0 !important;display:flex !important;align-items:center !important;justify-content:center !important;
+  color:#3a3a3a !important;
+}
+.toolbar .tb svg{width:18px !important;height:18px !important;stroke:currentColor !important;fill:none !important;stroke-width:1.7 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
+.toolbar .tb span{display:none !important}
+.toolbar .tb:hover{background:#e4e2e4 !important;border-color:#b8b6b8 !important}
+.toolbar .tb:active,.toolbar .tb.on{background:#d5d3d5 !important;border-color:#8f8f8f !important}
+.toolbar .tb[disabled]{opacity:.35}
+.toolbar .tb.zoom{
+  width:auto !important;min-width:46px !important;border:1px solid #b5b5b5 !important;
+  background:#fff !important;font:11px/1 Tahoma,Arial,sans-serif !important;color:#333 !important;
+  padding:0 5px !important;
+}
+.toolbar .tb.caret{width:18px !important;min-width:18px !important}
+.toolbar .tb.caret svg{width:12px !important;height:12px !important}
+.toolbar .sep{width:1px !important;height:20px !important;background:#c9c7c9 !important;margin:0 3px !important;flex:none !important}
+.toolbar .pagebox{display:flex !important;align-items:center !important;gap:2px !important}
+.toolbar .pagebox input{width:30px !important;height:22px !important;border:1px solid #b5b5b5 !important;background:#fff !important;text-align:center !important;font:11px Tahoma,Arial,sans-serif !important;color:#333 !important;padding:0 !important}
+.toolbar .pagebox span{font:10px Tahoma,Arial,sans-serif !important;color:#5a5a5a !important;white-space:nowrap !important}
+@media (max-width:640px){
+  .toolbar{max-width:calc(100vw - 14px) !important;overflow-x:auto !important;overflow-y:hidden !important;padding:3px 4px !important}
+  .toolbar .tb{width:28px !important;height:28px !important;min-width:28px !important}
+}
+
+/* --- toolbar docking (Move toolbar: Top / Bottom / Left / Right) --- */
+.toolbar{direction:ltr !important}
+.toolbar .tb svg{stroke-width:2 !important}
+.toolbar-wrap{position:fixed !important;z-index:40 !important;display:flex !important;justify-content:center !important;padding:0 !important;margin:0 !important}
+.toolbar-wrap[hidden]{display:none !important}
+.toolbar-wrap.dock-top{top:36px !important;left:50% !important;right:auto !important;bottom:auto !important;transform:translateX(-50%) !important}
+.toolbar-wrap.dock-bottom{top:auto !important;bottom:18px !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important}
+.toolbar-wrap.dock-left{top:50% !important;left:10px !important;right:auto !important;bottom:auto !important;transform:translateY(-50%) !important}
+.toolbar-wrap.dock-right{top:50% !important;right:10px !important;left:auto !important;bottom:auto !important;transform:translateY(-50%) !important}
+.toolbar-wrap.dock-left .toolbar,.toolbar-wrap.dock-right .toolbar{flex-direction:column !important}
+.toolbar-wrap.dock-left .toolbar .sep,.toolbar-wrap.dock-right .toolbar .sep{width:20px !important;height:1px !important;margin:3px 0 !important}
+.toolbar-wrap.dock-left .toolbar .pagebox,.toolbar-wrap.dock-right .toolbar .pagebox{flex-direction:column !important}
+@media (max-width:640px){
+  .toolbar-wrap.dock-left,.toolbar-wrap.dock-right{top:auto !important;bottom:18px !important;left:8px !important;right:8px !important;transform:none !important}
+  .toolbar-wrap.dock-left .toolbar,.toolbar-wrap.dock-right .toolbar{flex-direction:row !important;overflow-x:auto !important}
+}
+
 </style>
 </head>
 <body>
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h6.5A1.5 1.5 0 0 1 18.5 9.5v.5"/><path d="M3 7.5v10A1.5 1.5 0 0 0 4.5 19h13a1.5 1.5 0 0 0 1.44-1.06l2-6A1.5 1.5 0 0 0 19.5 10H7.2a1.5 1.5 0 0 0-1.44 1.06L3 18.5"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4.5h10.5L20 9v10.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1z"/><path d="M8 4.5v5h7v-5"/><path d="M8 20.5v-6h8v6"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><path d="M5 9h14a1.5 1.5 0 0 1 1.5 1.5v6H17v4H7v-4H3.5v-6A1.5 1.5 0 0 1 5 9z"/><path d="M17 12.5h.01"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.2L15.6 5.2a1.9 1.9 0 0 1 2.7 0l1.5 1.5a1.9 1.9 0 0 1 0 2.7L9.2 19 5 20z"/><path d="M14.3 6.5l3.2 3.2"/></symbol>
     <symbol id="i-highlighter" viewBox="0 0 24 24"><path d="M6 15.5l6.2-9.2a1.8 1.8 0 0 1 2.5-.4l3.6 2.4a1.8 1.8 0 0 1 .4 2.5l-6.2 9.2z"/><path d="M5.2 15.2l5.6 3.8"/><path d="M3.5 20.5h17"/></symbol>
     <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 19.5H20"/><path d="M4.6 15.4l7.2-7.2a1.6 1.6 0 0 1 2.3 0l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-4.6 4.6a1.6 1.6 0 0 1-2.3 0l-6.2-6.2a1.6 1.6 0 0 1 0-2.3z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h9.5a5.5 5.5 0 0 1 0 11H8"/><path d="M7.5 6.5L4 10l3.5 3.5"/></symbol>
     <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 10h-9.5a5.5 5.5 0 0 0 0 11H16"/><path d="M16.5 6.5L20 10l-3.5 3.5"/></symbol>
-    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/><path d="M10.5 7.8v5.4M7.8 10.5h5.4"/></symbol>
-    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/><path d="M7.8 10.5h5.4"/></symbol>
     <symbol id="i-fit" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M8 9.5V8h2M16 9.5V8h-2M8 14.5V16h2M16 14.5V16h-2"/></symbol>
-    <symbol id="i-rot-r" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7"/><path d="M19.8 4.5v4h-4"/></symbol>
-    <symbol id="i-rot-l" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7"/><path d="M4.2 4.5v4h4"/></symbol>
-    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.5 14.5L12 9l5.5 5.5"/></symbol>
-    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5"/></symbol>
     <symbol id="i-pages" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.6"/><path d="M12 17h.01"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
     <symbol id="i-dock" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 7.5V3.5M12 20.5v-4M7.5 12h-4M20.5 12h-4"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7.5h6l2 2h10v9.5H3z"/><path d="M12 18.5v-6.5"/><path d="M9.4 14.6 12 12l2.6 2.6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.5 4.5h11L19.5 8.5v11h-15z"/><path d="M8 4.5v5h7v-5"/><path d="M8 19.5v-6.5h8v6.5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5V4.5h10v4"/><path d="M3.5 8.5h17v7h-17z"/><path d="M7 15.5h10v4.5H7z"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><path d="M5 3.5h8.5L18 8v13H5z"/><path d="M13.5 3.5V8H18"/><path d="M8 12.5h6.5"/><path d="M12 9.9 14.6 12.5 12 15.1"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.6 4.6"/><path d="M7.8 10.5h5.4M10.5 7.8v5.4"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.6 4.6"/><path d="M7.8 10.5h5.4"/></symbol>
+    <symbol id="i-rot-r" viewBox="0 0 24 24"><path d="M19.2 12a7.2 7.2 0 1 1-2.6-5.6"/><path d="M19.6 4.6v4.2h-4.2"/></symbol>
+    <symbol id="i-rot-l" viewBox="0 0 24 24"><path d="M4.8 12a7.2 7.2 0 1 0 2.6-5.6"/><path d="M4.4 4.6v4.2h4.2"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M12 19V6"/><path d="M6.4 11.6 12 6l5.6 5.6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M12 5v13"/><path d="M6.4 12.4 12 18l5.6-5.6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.5"/><circle cx="12" cy="16.8" r=".95" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v6"/><circle cx="12" cy="7.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M9.2 5.8 12 3l2.8 2.8M9.2 18.2 12 21l2.8-2.8M5.8 9.2 3 12l2.8 2.8M18.2 9.2 21 12l-2.8 2.8"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l4 4 2.5-2.5 4 4"/></symbol>
     <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 17h14"/></symbol>
     <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -835,55 +890,46 @@ body,.app{background:#f4f4f4}
 
     <div class="toolbar-wrap" id="toolbarWrap" hidden>
       <nav class="toolbar" id="toolbar" role="toolbar" aria-label="شريط أدوات عارض المستندات">
-
-        <button class="tb" data-act="open" title="فتح ملف PDF (Ctrl+O)"><svg><use href="#i-open"/></svg><span>فتح</span></button>
-        <button class="tb" data-act="save" title="حفظ الملف مع الحبر (Ctrl+S)"><svg><use href="#i-save"/></svg><span>حفظ</span></button>
-        <button class="tb opt" data-act="print" title="طباعة"><svg><use href="#i-print"/></svg><span>طباعة</span></button>
-        <button class="tb opt" data-act="image" title="حفظ الصفحة كصورة"><svg><use href="#i-image"/></svg><span>صورة</span></button>
-
-        <i class="sep"></i>
-
-        <button class="tb" data-act="pen" data-tool="pen" title="قلم (P)"><svg><use href="#i-pen"/></svg><span>قلم</span></button>
-        <button class="tb" data-act="highlighter" data-tool="highlighter" title="هايلايتر (H)"><svg><use href="#i-highlighter"/></svg><span data-short="تظليل">هايلايتر</span></button>
-        <button class="tb" data-act="eraser" data-tool="eraser" title="ممحاة (E)"><svg><use href="#i-eraser"/></svg><span data-short="مسح">ممحاة</span></button>
-        <button class="tb" data-act="undo" title="تراجع (Ctrl+Z)"><svg><use href="#i-undo"/></svg><span data-short="رجوع">تراجع</span></button>
-        <button class="tb" data-act="redo" title="إعادة (Ctrl+Shift+Z)"><svg><use href="#i-redo"/></svg><span data-short="تقديم">إعادة</span></button>
+        <button class="tb" data-act="open" title="فتح ملف PDF (Ctrl+O)"><svg><use href="#i-open"/></svg></button>
+        <button class="tb" data-act="save" title="حفظ الملف مع الحبر (Ctrl+S)"><svg><use href="#i-save"/></svg></button>
+        <button class="tb" data-act="print" title="طباعة (Ctrl+P)"><svg><use href="#i-print"/></svg></button>
+        <button class="tb" data-act="app" title="فتح نسخة في تاب جديد"><svg><use href="#i-app"/></svg></button>
 
         <i class="sep"></i>
 
-        <button class="tb only-narrow colorBtn" data-act="palette" title="لون القلم"><i class="dot" id="colorDot"></i><span>اللون</span></button>
-        <div class="swatches opt" id="quickColors">
-          <button class="sw" data-color="#111111" style="--c:#111111" aria-label="أسود"></button>
-          <button class="sw" data-color="#e8352b" style="--c:#e8352b" aria-label="أحمر"></button>
-          <button class="sw" data-color="#1a6ac9" style="--c:#1a6ac9" aria-label="أزرق"></button>
-          <button class="sw more" data-act="palette" aria-label="كل الألوان"><svg><use href="#i-more"/></svg></button>
-        </div>
+        <button class="tb" data-act="zoomIn" title="تكبير (+)"><svg><use href="#i-zoom-in"/></svg></button>
+        <button class="tb" data-act="zoomOut" title="تصغير (-)"><svg><use href="#i-zoom-out"/></svg></button>
+        <button class="tb zoom" data-act="zoomMenu" title="نسبة التكبير"><b id="zoomPct">100%</b></button>
+        <button class="tb caret" data-act="zoomMenu" title="ملء الصفحة أو العرض"><svg><use href="#i-caret"/></svg></button>
 
         <i class="sep"></i>
 
-        <button class="tb" data-act="zoomOut" title="تصغير (-)"><svg><use href="#i-zoom-out"/></svg><span>تصغير</span></button>
-        <button class="tb zoom" data-act="zoomMenu" title="حجم العرض"><b id="zoomPct">100%</b><span data-short="حجم">الحجم</span></button>
-        <button class="tb" data-act="zoomIn" title="تكبير (+)"><svg><use href="#i-zoom-in"/></svg><span>تكبير</span></button>
-        <button class="tb opt" data-act="fitMenu" title="ملء الصفحة أو العرض"><svg><use href="#i-fit"/></svg><span>ملء</span></button>
-        <button class="tb opt" data-act="rotR" title="تدوير مع عقارب الساعة"><svg><use href="#i-rot-r"/></svg><span>تدوير</span></button>
-        <button class="tb opt" data-act="rotL" title="تدوير عكس عقارب الساعة"><svg><use href="#i-rot-l"/></svg><span>عكس</span></button>
+        <button class="tb" data-act="rotR" title="تدوير مع عقارب الساعة"><svg><use href="#i-rot-r"/></svg></button>
+        <button class="tb" data-act="rotL" title="تدوير عكس عقارب الساعة"><svg><use href="#i-rot-l"/></svg></button>
 
         <i class="sep"></i>
 
-        <button class="tb" data-act="prev" title="الصفحة السابقة"><svg><use href="#i-prev"/></svg><span data-short="سابق">السابق</span></button>
+        <button class="tb" data-act="prev" title="الصفحة السابقة"><svg><use href="#i-prev"/></svg></button>
         <div class="pagebox">
           <input id="pageInput" type="text" inputmode="numeric" value="0" aria-label="رقم الصفحة">
           <span id="pageCount">من 0</span>
         </div>
-        <button class="tb" data-act="next" title="الصفحة التالية"><svg><use href="#i-next"/></svg><span data-short="تالي">التالي</span></button>
-        <button class="tb opt" data-act="pages" title="كل الصفحات"><svg><use href="#i-pages"/></svg><span>صفحات</span></button>
+        <button class="tb" data-act="next" title="الصفحة التالية"><svg><use href="#i-next"/></svg></button>
 
         <i class="sep"></i>
 
-        <button class="tb opt" data-act="help" title="مساعدة"><svg><use href="#i-help"/></svg><span>مساعدة</span></button>
-        <button class="tb opt" data-act="info" title="عن البرنامج"><svg><use href="#i-info"/></svg><span>عن</span></button>
-        <button class="tb only-narrow" data-act="more" title="المزيد"><svg><use href="#i-more"/></svg><span>المزيد</span></button>
+        <button class="tb" data-act="pen" data-tool="pen" title="قلم (P)"><svg><use href="#i-pen"/></svg></button>
+        <button class="tb" data-act="highlighter" data-tool="highlighter" title="هايلايتر (H)"><svg><use href="#i-highlighter"/></svg></button>
+        <button class="tb" data-act="eraser" data-tool="eraser" title="ممحاة (E)"><svg><use href="#i-eraser"/></svg></button>
+        <button class="tb" data-act="undo" title="تراجع (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+        <button class="tb" data-act="redo" title="إعادة (Ctrl+Shift+Z)"><svg><use href="#i-redo"/></svg></button>
 
+        <i class="sep"></i>
+
+        <button class="tb" data-act="help" title="مساعدة"><svg><use href="#i-help"/></svg></button>
+        <button class="tb" data-act="info" title="عن ورّاقة"><svg><use href="#i-info"/></svg></button>
+        <button class="tb" data-act="dock" title="مكان شريط الأدوات"><svg><use href="#i-move"/></svg></button>
+        <button class="tb" data-act="more" title="المزيد"><svg><use href="#i-more"/></svg></button>
       </nav>
     </div>
 
@@ -960,6 +1006,7 @@ const WIDTHS = [1.4, 2.6, 4.5, 7.5];
 const HL_FACTOR = 5;
 const STORE = 'warraqa.v1';
 const PAD = 14;
+const GAP = 14;
 
 /* ---------------- state ---------------- */
 const S = {
@@ -969,9 +1016,9 @@ const S = {
   widthIdx: 1, opacity: 1, eraserSize: 18,
   strokes: new Map(),
   undo: [], redo: [],
-  dock: 'left',
+  dock: 'top',
   dpr: Math.min(window.devicePixelRatio || 1, 2.5),
-  vp: null, pageW: 0, pageH: 0,
+  vp: null, vp2: null, gap: 0, leftW: 0, pageW: 0, pageH: 0,
   password: null, busy: false, pdfCanvasEl: null
 };
 
@@ -1102,45 +1149,92 @@ async function render() {
   const vw = Math.max(80, stage.clientWidth - PAD * 2);
   const vh = Math.max(80, stage.clientHeight - PAD * 2);
 
+  const two = S.fit === 'two' && S.page + 1 <= S.numPages;
+  let p2 = null, base2 = null, rot2 = 0;
+  if (two) {
+    p2 = await S.doc.getPage(S.page + 1);
+    if (token !== renderToken) return;
+    rot2 = ((p2.rotate || 0) + S.rot + 360) % 360;
+    base2 = p2.getViewport({ scale: 1, rotation: rot2 });
+  }
+
   if (S.fit === 'page') S.scale = Math.min(vw / base.width, vh / base.height);
   else if (S.fit === 'width') S.scale = vw / base.width;
+  else if (two) S.scale = Math.min((vw - GAP) / (base.width + base2.width), vh / Math.max(base.height, base2.height));
   S.scale = clamp(S.scale, 0.08, 8);
 
   const vp = page.getViewport({ scale: S.scale, rotation: rot });
   const w = Math.floor(vp.width);
   const h = Math.floor(vp.height);
-  S.vp = vp; S.pageW = w; S.pageH = h;
+  const vp2 = base2 ? p2.getViewport({ scale: S.scale, rotation: rot2 }) : null;
+  const w2 = vp2 ? Math.floor(vp2.width) : 0;
+  const h2 = vp2 ? Math.floor(vp2.height) : 0;
+  const gap = vp2 ? GAP : 0;
+  const totalW = w + gap + w2;
+  const totalH = Math.max(h, h2);
 
-  pageBox.style.width = w + 'px';
-  pageBox.style.height = h + 'px';
+  S.vp = vp; S.vp2 = vp2; S.gap = gap; S.leftW = w;
+  S.pageW = totalW; S.pageH = totalH;
+
+  pageBox.style.width = totalW + 'px';
+  pageBox.style.height = totalH + 'px';
 
   const dpr = S.dpr;
   const cv = document.createElement('canvas');
   cv.id = 'pdfCanvas';
-  cv.width = Math.floor(w * dpr);
-  cv.height = Math.floor(h * dpr);
-  cv.style.width = w + 'px';
-  cv.style.height = h + 'px';
+  cv.width = Math.floor(totalW * dpr);
+  cv.height = Math.floor(totalH * dpr);
+  cv.style.width = totalW + 'px';
+  cv.style.height = totalH + 'px';
   const ctx = cv.getContext('2d', { alpha: false });
-  const task = page.render({
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  const t1 = page.render({
     canvasContext: ctx,
     viewport: vp,
     background: '#ffffff',
     transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined
   });
   try {
-    await task.promise;
+    await t1.promise;
   } catch (e) {
     if (e && e.name === 'RenderingCancelledException') return;
     console.error(e);
   }
   if (token !== renderToken) return;
 
+  if (vp2) {
+    const cv2 = document.createElement('canvas');
+    cv2.width = Math.floor(w2 * dpr);
+    cv2.height = Math.floor(h2 * dpr);
+    const ctx2 = cv2.getContext('2d', { alpha: false });
+    const t2 = p2.render({
+      canvasContext: ctx2,
+      viewport: vp2,
+      background: '#ffffff',
+      transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined
+    });
+    try {
+      await t2.promise;
+    } catch (e) {
+      if (e && e.name === 'RenderingCancelledException') return;
+      console.error(e);
+    }
+    if (token !== renderToken) return;
+    ctx.drawImage(cv2, w * dpr, 0, w2 * dpr, h2 * dpr);
+    ctx.fillStyle = '#868586';
+    ctx.fillRect(w * dpr, 0, gap * dpr, cv.height);
+    ctx.fillStyle = '#4f4f4f';
+    ctx.fillRect(Math.max(0, w * dpr - 1), 0, 1, cv.height);
+    ctx.fillRect(Math.floor((w + gap) * dpr), 0, 1, cv.height);
+  }
+
   if (S.pdfCanvasEl && S.pdfCanvasEl.parentNode) S.pdfCanvasEl.replaceWith(cv);
   else pageBox.insertBefore(cv, pageBox.firstChild);
   S.pdfCanvasEl = cv;
 
-  sizeInk(w, h, dpr);
+  sizeInk(totalW, totalH, dpr);
   redrawInk();
   if (S.needAlign) { S.needAlign = false; alignTopLeft(); }
   applyPan();
@@ -1211,7 +1305,9 @@ function rotate(dir) {
 
 async function goPage(n) {
   if (!S.doc) return;
-  const p = clamp(Math.round(n), 1, S.numPages);
+  let p = clamp(Math.round(n), 1, S.numPages);
+  if (S.fit === 'two' && p % 2 === 0) p += (p > S.page ? 1 : -1);
+  p = clamp(p, 1, S.numPages);
   if (p === S.page) return;
   S.page = p;
   S.panX = 0; S.panY = 0;
@@ -1282,7 +1378,19 @@ function paintStroke(ctx, s, vp) {
 function redrawInk() {
   if (!S.vp) return;
   inkCtx.clearRect(0, 0, S.pageW, S.pageH);
-  for (const s of strokesOf()) paintStroke(inkCtx, s, S.vp);
+  for (const s of strokesOf(S.page)) paintStroke(inkCtx, s, S.vp);
+  if (S.vp2) {
+    inkCtx.save();
+    inkCtx.translate(S.leftW + S.gap, 0);
+    for (const s of strokesOf(S.page + 1)) paintStroke(inkCtx, s, S.vp2);
+    inkCtx.restore();
+  }
+}
+
+/* which page of the spread a local x lands on */
+function hitPage(x) {
+  if (S.vp2 && x > S.leftW + S.gap / 2) return { page: S.page + 1, vp: S.vp2, dx: S.leftW + S.gap };
+  return { page: S.page, vp: S.vp, dx: 0 };
 }
 
 function clearLive() {
@@ -1333,17 +1441,18 @@ function redo() {
 }
 
 /* ---------------- eraser ---------------- */
-function eraseAt(cssX, cssY) {
-  const arr = strokesOf();
+function eraseAt(cssX, cssY, vp, page) {
+  vp = vp || S.vp;
+  const arr = strokesOf(page || S.page);
   const r = S.eraserSize / 2;
   const removed = [];
   for (let i = arr.length - 1; i >= 0; i--) {
     const s = arr[i];
     const n = s.pts.length / 2;
-    const lw = Math.max(1, s.w * S.vp.scale) / 2;
+    const lw = Math.max(1, s.w * vp.scale) / 2;
     let hit = false;
     for (let k = 0; k < n && !hit; k++) {
-      const v = vpt(S.vp, s.pts[k * 2], s.pts[k * 2 + 1]);
+      const v = vpt(vp, s.pts[k * 2], s.pts[k * 2 + 1]);
       const dx = v.x - cssX, dy = v.y - cssY;
       if (dx * dx + dy * dy <= (r + lw) * (r + lw)) hit = true;
     }
@@ -1405,19 +1514,23 @@ function onDown(e) {
   if (e.button !== undefined && e.button > 0) return;
 
   const p = localPt(e);
+  const hp = hitPage(p.x);
   if (S.tool === 'eraser') {
-    erasing = { items: [] };
-    const got = eraseAt(p.x, p.y);
+    erasing = { items: [], page: hp.page, vp: hp.vp, dx: hp.dx };
+    const got = eraseAt(p.x - hp.dx, p.y, hp.vp, hp.page);
     if (got) erasing.items.push(...got);
   } else {
-    const pt = S.vp.convertToPdfPoint(p.x, p.y);
+    const pt = hp.vp.convertToPdfPoint(p.x - hp.dx, p.y);
     drawing = {
-      page: S.page,
+      page: hp.page, vp: hp.vp, dx: hp.dx,
       stroke: { tool: S.tool, color: curColor(), w: curWidth(), o: curOpacity(), pts: [pt[0], pt[1]] },
       last: p
     };
     clearLive();
-    paintStroke(liveCtx, drawing.stroke, S.vp);
+    liveCtx.save();
+    if (drawing.dx) liveCtx.translate(drawing.dx, 0);
+    paintStroke(liveCtx, drawing.stroke, drawing.vp);
+    liveCtx.restore();
     barHide();
   }
   try { liveCanvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
@@ -1436,14 +1549,15 @@ function onMove(e) {
   if (drawing) {
     const dx = p.x - drawing.last.x, dy = p.y - drawing.last.y;
     if (dx * dx + dy * dy < 1.6) return;
-    const pt = S.vp.convertToPdfPoint(p.x, p.y);
+    const pt = drawing.vp.convertToPdfPoint(p.x - drawing.dx, p.y);
     const s = drawing.stroke;
-    const prev = vpt(S.vp, s.pts[s.pts.length - 2], s.pts[s.pts.length - 1]);
+    const pv = vpt(drawing.vp, s.pts[s.pts.length - 2], s.pts[s.pts.length - 1]);
+    const prev = { x: pv.x + drawing.dx, y: pv.y };
     s.pts.push(pt[0], pt[1]);
     liveCtx.save();
     liveCtx.globalAlpha = clamp(s.o, 0.02, 1);
     liveCtx.strokeStyle = s.color;
-    liveCtx.lineWidth = Math.max(0.7, s.w * S.vp.scale);
+    liveCtx.lineWidth = Math.max(0.7, s.w * drawing.vp.scale);
     liveCtx.lineJoin = 'round'; liveCtx.lineCap = 'round';
     liveCtx.beginPath();
     liveCtx.moveTo(prev.x, prev.y);
@@ -1453,7 +1567,7 @@ function onMove(e) {
     drawing.last = p;
     e.preventDefault();
   } else if (erasing) {
-    const got = eraseAt(p.x, p.y);
+    const got = eraseAt(p.x - erasing.dx, p.y, erasing.vp, erasing.page);
     if (got) erasing.items.push(...got);
     e.preventDefault();
   }
@@ -1477,7 +1591,7 @@ function onUp(e) {
     drawing = null;
   }
   if (erasing) {
-    if (erasing.items.length) pushUndo({ type: 'erase', page: S.page, items: erasing.items });
+    if (erasing.items.length) pushUndo({ type: 'erase', page: erasing.page || S.page, items: erasing.items });
     erasing = null;
   }
   if (!drawing && !erasing) setTimeout(() => { if (!drawing && !erasing) barShow(); }, 650);
@@ -1824,14 +1938,17 @@ async function renderThumb(el) {
 }
 
 /* ---------------- dock ---------------- */
-function setDock(pos) {
-  return;
-  S.dock = pos;
-  app.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
-  app.classList.add('dock-' + pos);
-  savePrefs();
+function applyDock() {
+  if (!toolbarWrap) return;
+  toolbarWrap.classList.remove('dock-top', 'dock-bottom', 'dock-left', 'dock-right');
+  toolbarWrap.classList.add('dock-' + (S.dock || 'top'));
   measureBar();
-  if (S.doc) { render().then(updateChrome); }
+}
+
+function setDock(pos) {
+  S.dock = pos;
+  savePrefs();
+  applyDock();
 }
 
 function measureBar() {
@@ -2026,6 +2143,7 @@ const actions = {
   zoomMenu: (btn) => openMenu(btn, [
     { label: 'ملء الصفحة', icon: 'fit', on: S.fit === 'page', act: () => fitTo('page') },
     { label: 'ملء العرض', icon: 'fit', on: S.fit === 'width', act: () => fitTo('width') },
+    { label: 'صفحتان', icon: 'fit', on: S.fit === 'two', act: () => fitTo('two') },
     { note: 'نسبة التكبير' },
     ...[50, 75, 100, 125, 150, 200].map((p) => ({
       label: p + '%',
@@ -2036,8 +2154,10 @@ const actions = {
   fitMenu: (btn) => openMenu(btn, [
     { label: 'ملء الصفحة', icon: 'fit', on: S.fit === 'page', act: () => fitTo('page') },
     { label: 'ملء العرض', icon: 'fit', on: S.fit === 'width', act: () => fitTo('width') },
+    { label: 'صفحتان', icon: 'fit', on: S.fit === 'two', act: () => fitTo('two') },
     { label: 'الحجم الأصلي 100%', act: () => setScale(1, null) }
   ]),
+  app: () => openInApp(),
   rotR: () => rotate(1),
   rotL: () => rotate(-1),
   prev: () => goPage(S.page - 1),
@@ -2055,6 +2175,7 @@ const actions = {
   more: (btn) => openMenu(btn, [
     { label: 'ملء الصفحة', icon: 'fit', on: S.fit === 'page', act: () => fitTo('page') },
     { label: 'ملء العرض', icon: 'fit', on: S.fit === 'width', act: () => fitTo('width') },
+    { label: 'صفحتان', icon: 'fit', on: S.fit === 'two', act: () => fitTo('two') },
     { label: 'تدوير مع عقارب الساعة', icon: 'rot-r', act: () => rotate(1) },
     { label: 'تدوير عكس عقارب الساعة', icon: 'rot-l', act: () => rotate(-1) },
     { label: 'كل الصفحات', icon: 'pages', act: () => togglePanel($('#pagesPanel')) },
@@ -2065,6 +2186,21 @@ const actions = {
     { label: 'عن البرنامج', icon: 'info', act: actions.info }
   ])
 };
+
+async function openInApp() {
+  if (!S.doc) { toast('افتح ملف الأول'); return; }
+  try {
+    const bytes = await buildAnnotatedBytes();
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const w = window.open(url, '_blank');
+    if (!w) { toast('المتصفح منع فتح تاب جديد'); URL.revokeObjectURL(url); return; }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('فتحت نسخة فيها الحبر في تاب جديد');
+  } catch (e) {
+    toast('مش قادر أفتح نسخة');
+  }
+}
 
 function wireToolbar() {
   toolbar.addEventListener('click', (e) => {
@@ -2108,6 +2244,7 @@ function init() {
 
   buildPenPanel();
   wireToolbar();
+  applyDock();
   syncPenPanel();
   updateChrome();
 
@@ -2238,7 +2375,7 @@ function init() {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* offline cache unavailable */ });
   }
 
-  window.__warraqa = { S, openFile, loadBytes, goPage, setScale, setTool, setDock, savePdf, buildAnnotatedBytes, render, redrawInk, paintStroke, inkCtx, liveCtx, inkCanvas, liveCanvas };
+  window.__warraqa = { S, openFile, loadBytes, goPage, setScale, setTool, setDock, fitTo, savePdf, buildAnnotatedBytes, render, redrawInk, paintStroke, inkCtx, liveCtx, inkCanvas, liveCanvas };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
