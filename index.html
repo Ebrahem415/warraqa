@@ -630,6 +630,123 @@ body,.app{background:#f4f4f4}
 .inkwheel .seg.on{background:rgba(255,255,255,.22) !important;border-radius:50% !important}
 .inkwheel .seg.on svg{stroke:#fff !important;filter:drop-shadow(0 0 1px rgba(0,0,0,.35))}
 
+/* ================= exact-match pass, measured off frame 300 =================
+   frame 480x270 ~= half of a 960x540 capture, so: title bar 15px -> 30px,
+   panel 90px -> 180px, wheel 50px -> 100px, bezel 8-15px -> 16-30px        */
+
+.winbar{
+  height:30px !important;min-height:30px !important;
+  display:flex !important;align-items:center !important;gap:8px !important;
+  direction:ltr !important;justify-content:flex-start !important;
+  background:#f3f1f3 !important;border-bottom:1px solid #d5d3d5 !important;
+  padding:0 0 0 6px !important;font-family:"Segoe UI",Tahoma,Arial,sans-serif !important;
+  position:relative;z-index:12;
+}
+.winbar .wb-ico{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.winbar .wb-ico svg{width:14px;height:14px;stroke:#5a5a5a;fill:none;stroke-width:1.6}
+.winbar .wb-cap{font-size:12px;font-weight:600;color:#3c3a3c;white-space:nowrap}
+.winbar .wb-doc{direction:rtl;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6a686a;margin-left:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.winbar .wb-btns{margin-left:auto;display:flex;align-items:stretch;height:30px;flex:none}
+.wbtn{width:34px;height:30px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:0}
+.wbtn svg{width:11px;height:11px;stroke:#3c3a3c;stroke-width:1.6;fill:none}
+.wbtn:hover{background:#e2e0e2}
+.wbtn.wclose:hover{background:#c8102e}
+.wbtn.wclose:hover svg{stroke:#fff}
+
+.viewport{padding:16px 22px 16px 26px !important;background:#868586 !important}
+.stage{background:#868586 !important}
+.page-box{border:1px solid #4f4f4f !important;box-shadow:0 2px 7px rgba(0,0,0,.38) !important;background:#fff !important}
+
+.vscroll{width:17px !important;background:#f0f0f0 !important;border:1px solid #a8a8a8 !important;border-radius:0 !important;top:0 !important;bottom:0 !important;right:0 !important}
+.vscroll .varrow{position:absolute;left:0;width:100%;height:17px;background:#f0f0f0;border:0;cursor:pointer;padding:0;z-index:3;border-radius:0}
+.vscroll .varrow.up{top:0;border-bottom:1px solid #a8a8a8}
+.vscroll .varrow.down{bottom:0;border-top:1px solid #a8a8a8}
+.vscroll .varrow::after{content:'';display:block;width:0;height:0;margin:0 auto;border-left:4px solid transparent;border-right:4px solid transparent}
+.vscroll .varrow.up::after{border-bottom:5px solid #4a4a4a;margin-top:4px}
+.vscroll .varrow.down::after{border-top:5px solid #4a4a4a;margin-top:6px}
+.vscroll .varrow:active{background:#dcdcdc}
+.vscroll .vthumb{background:#cdcdcd !important;border:1px solid #a0a0a0 !important;border-radius:0 !important;width:100% !important;left:0 !important;right:0 !important;z-index:1}
+
+#penPanel{width:180px !important;background:#e9e8e9 !important;border:1px solid #8f8f8f !important;border-radius:0 !important;box-shadow:2px 2px 7px rgba(0,0,0,.28) !important}
+#penPanel .panel-head{height:20px !important;padding:0 4px !important;background:#e9e8e9 !important;border-bottom:1px solid #cfcecf !important}
+#penPanel .panel-head h2{font:600 11px/20px "Segoe UI",Tahoma,Arial,sans-serif !important;color:#333 !important;margin:0 !important}
+#penPanel .panel-head .x{width:14px;height:14px;background:transparent !important;border:0 !important;padding:0}
+#penPanel .panel-head .x svg{width:9px;height:9px;stroke:#555 !important}
+.ps-body{padding:7px 8px 8px !important;display:flex !important;flex-direction:column !important;gap:6px !important;overflow:visible !important}
+.ps-row{display:flex;align-items:center;gap:4px}
+.ps-gap{flex:1}
+.ps-b{width:20px;height:20px;padding:0;border:1px solid #b3b2b3;background:#fbfbfb;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;border-radius:0;min-width:20px}
+.ps-b svg{width:13px;height:13px;stroke:#3a3a3a;fill:none;stroke-width:1.5}
+.ps-b.on,.ps-b.seg.on{border-color:#4a90d9 !important;box-shadow:inset 0 0 0 1px #4a90d9;background:#fbfbfb !important}
+.ps-grid input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;border:0;padding:0;width:100%;height:100%}
+.ps-colors{display:flex;gap:5px}
+.ps-colors button{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.35);padding:0;cursor:pointer;flex:none}
+.ps-colors button.on{box-shadow:0 0 0 2px #4a90d9}
+.ps-colors button:nth-child(n+5){display:none}
+.ps-widths{display:flex;gap:4px}
+.ps-widths button{width:20px;height:20px;border:1px solid #b3b2b3;background:#fbfbfb;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:0}
+.ps-widths button i{display:block;width:11px;background:#2b2b2b;border-radius:1px}
+.ps-widths button.on{border-color:#4a90d9 !important;box-shadow:inset 0 0 0 1px #4a90d9}
+.ps-fine{border-top:1px solid #cfcecf;padding-top:6px;display:flex;flex-direction:column;gap:4px}
+.ps-fine label{font:11px "Segoe UI",Tahoma,Arial,sans-serif;color:#444;display:flex;flex-direction:column;gap:2px}
+.ps-fine input[type=range]{width:100%}
+
+.inkwheel{width:100px !important;height:100px !important;left:24px !important;bottom:22% !important;top:auto !important;transform:none !important;box-shadow:0 2px 6px rgba(0,0,0,.35) !important}
+.inkwheel .seg{width:26px !important;height:26px !important}
+.inkwheel .seg svg{width:16px !important;height:16px !important;stroke-width:1.6 !important}
+.inkwheel .core{width:32px !important;height:32px !important}
+.inkwheel .core svg{width:18px !important;height:18px !important}
+.inkwheel .sg1{top:7px !important;right:7px !important}
+.inkwheel .sg2{bottom:7px !important;right:7px !important}
+.inkwheel .sg3{bottom:7px !important;left:7px !important}
+.inkwheel .sg4{top:7px !important;left:7px !important}
+@media (max-width:640px){
+  .inkwheel{width:72px !important;height:72px !important;left:10px !important;bottom:14% !important}
+  .inkwheel .seg{width:20px !important;height:20px !important}
+  .inkwheel .seg svg{width:12px !important;height:12px !important}
+  .inkwheel .core{width:26px !important;height:26px !important}
+  .inkwheel .core svg{width:15px !important;height:15px !important}
+  .winbar .wb-cap{font-size:11px}
+  .wbtn{width:30px}
+}
+
+/* --- corrections after first render of the exact-match pass --- */
+#penPanel{direction:ltr !important}
+#penPanel .panel-head{direction:ltr !important}
+#penPanel .panel-head h2{text-align:left !important}
+.ps-fine[hidden]{display:none !important}
+.winbar .wb-doc{flex:0 0 auto !important;max-width:none !important;overflow:visible !important;text-overflow:clip !important}
+.stage:has(#empty:not([hidden])){background:#f4f4f4 !important}
+.viewport:has(#empty:not([hidden])){background:#f4f4f4 !important}
+
+/* title-bar document name: no clipping in the new bar */
+.winbar .wb-name{max-width:none !important;overflow:visible !important;text-overflow:clip !important;font-weight:400 !important;color:#3c3a3c !important}
+.winbar .wb-doc,.winbar .wb-name,.winbar .wb-page,.winbar .wb-sep{white-space:nowrap !important}
+
+/* panel sits just above the wheel, left-aligned with it, as in the recording */
+#penPanel{left:18px !important;right:auto !important;top:auto !important;bottom:calc(27% + 108px) !important;transform:none !important}
+.inkwheel{bottom:27% !important}
+@media (max-width:640px){
+  #penPanel{left:8px !important;right:8px !important;bottom:8px !important;top:auto !important;width:auto !important}
+  .inkwheel{bottom:14% !important}
+}
+
+/* chrome scales gently with the window: exact at the recording's ~960px, never huge */
+.inkwheel{width:clamp(100px,8vw,132px) !important;height:clamp(100px,8vw,132px) !important}
+.inkwheel .core{width:32% !important;height:32% !important}
+.inkwheel .core svg{width:56% !important;height:56% !important}
+.inkwheel .seg{width:26% !important;height:26% !important}
+.inkwheel .seg svg{width:62% !important;height:62% !important}
+.inkwheel .sg1{top:7% !important;right:7% !important}
+.inkwheel .sg2{bottom:7% !important;right:7% !important}
+.inkwheel .sg3{bottom:7% !important;left:7% !important}
+.inkwheel .sg4{top:7% !important;left:7% !important}
+#penPanel{width:clamp(180px,13vw,216px) !important}
+@media (max-width:640px){
+  .inkwheel{width:76px !important;height:76px !important}
+  #penPanel{width:auto !important}
+}
+
 </style>
 </head>
 <body>
@@ -656,6 +773,10 @@ body,.app{background:#f4f4f4}
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.6"/><path d="M12 17h.01"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
     <symbol id="i-dock" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 7.5V3.5M12 20.5v-4M7.5 12h-4M20.5 12h-4"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 17h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><rect x="4.5" y="8.5" width="11" height="11"/><path d="M8.5 8.5v-3h11v11h-3"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7.5L19 9v11.5H6z"/><path d="M13.5 3.5V9H19"/></symbol>
@@ -665,10 +786,14 @@ body,.app{background:#f4f4f4}
 <div class="app dock-left" id="app">
 
   <div class="winbar" id="winbar">
-    <svg class="wb-icon"><use href="#i-file"/></svg>
-    <span class="wb-name" id="wbName">ورّاقة</span>
-    <span class="wb-sep">—</span>
-    <span class="wb-page" id="wbPage"></span>
+    <span class="wb-ico"><svg><use href="#i-file"/></svg></span>
+    <span class="wb-cap">Tool Mode</span>
+    <span class="wb-doc"><span class="wb-name" id="wbName">ورّاقة</span><span class="wb-sep">·</span><span class="wb-page" id="wbPage"></span></span>
+    <span class="wb-btns">
+      <button class="wbtn" id="wbMin" title="تصغير" aria-label="تصغير"><svg><use href="#i-min"/></svg></button>
+      <button class="wbtn" id="wbMax" title="تكبير" aria-label="تكبير"><svg class="ic-max"><use href="#i-max"/></svg><svg class="ic-restore" hidden><use href="#i-restore"/></svg></button>
+      <button class="wbtn wclose" id="wbClose" title="إغلاق" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button>
+    </span>
   </div>
 
 
@@ -685,7 +810,7 @@ body,.app{background:#f4f4f4}
 
 
       <button class="edge-handle" id="edgeHandle" title="أدوات الملف والعرض" aria-label="أدوات الملف والعرض"><i></i><i></i><i></i></button>
-      <div class="vscroll" id="vscroll"><div class="vthumb" id="vthumb"></div></div>
+      <div class="vscroll" id="vscroll"><button class="varrow up" id="vsUp" aria-label="أعلى"></button><div class="vthumb" id="vthumb"></div><button class="varrow down" id="vsDown" aria-label="أسفل"></button></div>
 
       <div class="inkwheel" id="inkWheel" title="أدوات الحبر">
         <button class="seg sg1" data-tool="pen" title="قلم"><svg><use href="#i-pen"/></svg></button>
@@ -763,26 +888,32 @@ body,.app{background:#f4f4f4}
     </div>
 
   <!-- لوحة القلم -->
-    <section class="panel" id="penPanel" hidden aria-label="لوحة القلم">
+    <section class="panel" id="penPanel" hidden aria-label="Pen Selection">
       <div class="panel-head">
-        <h2>القلم</h2>
+        <h2>Pen Selection</h2>
         <button class="x" data-close aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
       </div>
-      <div class="panel-body">
-        <div class="row two">
-          <button class="seg" data-tool="pen"><svg><use href="#i-pen"/></svg>قلم</button>
-          <button class="seg" data-tool="highlighter"><svg><use href="#i-highlighter"/></svg>هايلايتر</button>
+      <div class="panel-body ps-body">
+        <div class="ps-row">
+          <button class="ps-b seg" data-tool="pen" title="قلم"><svg><use href="#i-pen"/></svg></button>
+          <button class="ps-b seg" data-tool="highlighter" title="هايلايتر"><svg><use href="#i-highlighter"/></svg></button>
+          <span class="ps-gap"></span>
+          <button class="ps-b" id="psMore" title="سماكة وشفافية"><svg><use href="#i-more"/></svg></button>
         </div>
-        <h3>اللون</h3>
-        <div class="colors" id="colors"></div>
-        <label class="custom-color">لون مخصص
-          <input type="color" id="customColor" value="#111111">
-        </label>
-        <h3>السماكة</h3>
-        <div class="widths" id="widths"></div>
-        <input type="range" id="widthRange" min="0.6" max="16" step="0.2">
-        <h3>الشفافية</h3>
-        <input type="range" id="opacityRange" min="10" max="100" step="5">
+        <div class="ps-row">
+          <div class="colors ps-colors" id="colors"></div>
+          <span class="ps-gap"></span>
+          <label class="ps-b ps-grid" title="لون مخصص"><input type="color" id="customColor" value="#111111"><svg><use href="#i-pages"/></svg></label>
+        </div>
+        <div class="ps-row">
+          <div class="widths ps-widths" id="widths"></div>
+          <span class="ps-gap"></span>
+          <button class="ps-b" id="psFine" title="سماكة وشفافية"><svg><use href="#i-more"/></svg></button>
+        </div>
+        <div class="ps-fine" id="psFineBox" hidden>
+          <label>السماكة<input type="range" id="widthRange" min="0.6" max="16" step="0.2"></label>
+          <label>الشفافية<input type="range" id="opacityRange" min="10" max="100" step="5"></label>
+        </div>
       </div>
     </section>
 
@@ -1032,14 +1163,14 @@ function sizeInk(w, h, dpr) {
 function updateScrollbar() {
   const bar = $('#vscroll'); const thumb = $('#vthumb');
   if (!bar || !thumb) return;
-  const V = stage.clientHeight, T = bar.clientHeight;
+  const V = stage.clientHeight, T = Math.max(0, bar.clientHeight - 34);
   if (!S.doc || S.pageH <= V + 2 || T < 40) { bar.classList.add('hide'); return; }
   bar.classList.remove('hide');
   const over = S.pageH - V;
   const h = Math.max(26, Math.round(T * V / S.pageH));
   const f = clamp((over / 2 - S.panY) / over, 0, 1);
   thumb.style.height = h + 'px';
-  thumb.style.top = Math.round(f * (T - h)) + 'px';
+  thumb.style.top = (17 + Math.round(f * (T - h))) + 'px';
 }
 
 function applyPan() {
@@ -2112,6 +2243,51 @@ function init() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+
+
+/* ---- window controls, scrollbar arrows, panel "more" (match the recording) ---- */
+(function windowChrome(){
+  const hasInk = () => { try { return [...S.strokes.values()].some(a => a && a.length); } catch (e) { return false; } };
+  const closeBtn = $('#wbClose'), maxBtn = $('#wbMax'), minBtn = $('#wbMin');
+  if (closeBtn) closeBtn.addEventListener('click', () => {
+    const back = () => { location.reload(); };
+    if (hasInk()) {
+      openModal({ title: 'إغلاق المستند', html: '<p>فيه حبر على الصفحة. لو قفلت المستند الحبر هيروح.</p>', foot: [
+        { label: 'إلغاء', act: closeModal },
+        { label: 'اقفل', primary: true, act: () => { closeModal(); back(); } }
+      ]});
+    } else { back(); }
+  });
+  function syncMax() {
+    if (!maxBtn) return;
+    const on = !!document.fullscreenElement;
+    const a = maxBtn.querySelector('.ic-max'), b = maxBtn.querySelector('.ic-restore');
+    if (a) a.hidden = on;
+    if (b) b.hidden = !on;
+    maxBtn.title = on ? 'استعادة' : 'تكبير';
+  }
+  if (maxBtn) maxBtn.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (e) { if (typeof toast === 'function') toast('المتصفح مش سامح بالتكبير'); }
+    syncMax();
+  });
+  document.addEventListener('fullscreenchange', syncMax);
+  if (minBtn) minBtn.addEventListener('click', () => { if (typeof toast === 'function') toast('التصغير بيتعمل من نافذة المتصفح نفسه'); });
+
+  const step = () => Math.max(120, Math.round(stage.clientHeight * 0.85));
+  const up = $('#vsUp'), down = $('#vsDown');
+  const bump = (dir) => (e) => { e.stopPropagation(); e.preventDefault(); S.panY += dir * step(); applyPan(); };
+  if (up) up.addEventListener('pointerdown', bump(1));
+  if (down) down.addEventListener('pointerdown', bump(-1));
+
+  const box = $('#psFineBox');
+  ['#psMore', '#psFine'].forEach((sel) => {
+    const b = $(sel);
+    if (b && box) b.addEventListener('click', () => { box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
+  });
+})();
 
 </script>
 </body>
