@@ -36,16 +36,17 @@ document (the chrome is unaffected). The user's own screenshot would supersede i
 | Title bar text | 11px Segoe UI, `#1A1A1A`, starts 15px in, 12x12 app icon at x=4 | |
 | Window buttons | three glyphs at x≈725 / 745 / 770, 9px tall, no button chrome | |
 | Toolbar column width | 42px (0–41), 1px `#7E7E7E` right edge at x=42 | 5.2% of width |
-| Column background | `#FAFAFA`, very slight vertical gradient, no border on the left | |
-| Button box | 26px pitch, icon 12–13px tall × 18–20px wide, no visible button chrome until hover | pitch 3.2% of width |
-| Group separator | 1px `#D8D8D8`, 20px wide, centred, ~4px clear above and below | |
-| Zoom % box | 36px tall incl. border, 34px wide, white, 1px `#B9B9B9`, 9px text, right below zoom out | |
+| Column background | one vertical gradient over the whole column, not per button: `#DCDCDC` at the top (measured 220), pure white `#FFFFFF` at 53% height (measured 255), `#DBDBDB` at the bottom (measured 219). 4px white gutter on the left (window frame), 1px `#7E7E7E` right edge | |
+| Button box | 25px pitch (glyph tops measured at y=25, 50, 77, 103, 127, 152), icon 11–13px tall × 14–17px wide, no button chrome until hover | pitch 3.1% of width |
+| Group separator | 1px `#D8D8D8`, 20px wide, centred; 15px from the bottom of one glyph to the top of the next | |
+| Zoom % box | 34x16px, white, 1px `#B9B9B9`, 8px text (measured y=172..187); a separate 6px dropdown triangle sits 7px below it (y=194..199), then the separator at y=206 | |
 | Column grouping | file group (4) → sep → zoom group → **flexible spacer** → sep → page nav → sep → help/info/move at the bottom | |
 | Workspace colour | `#ECECEC` (measured 236,236,236 on the strip right of the page; the frame's top strip reads lighter, so this is the least certain number) | |
-| Page border | 1px `#808080`, no shadow, no rounding | |
+| Page border | 1px `#7E7E7E` (measured 126), no shadow, no rounding, no gutter: white page begins 2px right of the column edge | |
 | Page position at Fit Width | flush against the column divider, 6px below the title bar | |
 | Scrollbar | 17px wide, right edge; track `#F0F0F0`, thumb `#C1C1C1` 8px wide, arrow buttons top and bottom | 2.1% of width |
-| Ink wheel (SMART ink floating toolbar) | red disc `#C8102E`, ~88px diameter at this window size (≈11% of width), sits in the workspace bottom-left, 12px clear of the column and 12px off the bottom; 4 quadrant tools around a white centre button | |
+| Ink launcher (idle state) | a solid `#FF0033` dot 12px across (measured x=13..24, y=539..550), overlapping the lower-left of the info button. This is the collapsed ink wheel; it is the only red in the column. | |
+| Ink wheel (when a pen is picked up) | red disc `#C8102E`, 88px diameter, floats over the page bottom-left, 10px clear of the column and 10px off the bottom; 4 quadrant tools around a white centre button. Choosing select collapses it back to the dot. | |
 
 ## What this changes against v1
 
